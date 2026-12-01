@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="KoshtMate — приватний мобільний застосунок для обліку особистих фінансів і бюджету з локальним шифруванням SQLCipher AES-256 для Android та iOS.">
+    <title>KoshtMate — Особистий бюджет і фінанси / Personal Finance App</title>
+    <style>
+        :root {
+            --bg: #f5f6f8;
+            --card: #ffffff;
+            --surface: #f0f4fa;
+            --surface-neutral: #f5f6f8;
+            --text: #1c1e21;
+            --muted: #525866;
+            --accent: #0d47a1;
+            --accent-hover: #09357a;
+            --accent-soft: #e3f2fd;
+            --accent-grad: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
+            --success: #2e7d32;
+            --success-bg: #e8f5e9;
+            --border: #e2e6ec;
+            --shadow: 0 8px 28px rgba(13, 71, 161, 0.07);
+            --shadow-sm: 0 3px 12px rgba(13, 71, 161, 0.05);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #121212;
+                --card: #1e2026;
+                --surface: #1b2838;
+                --surface-neutral: #262932;
+                --text: #f3f4f6;
+                --muted: #a6adbb;
+                --accent: #64b5f6;
+                --accent-hover: #90caf9;
+                --accent-soft: #1e3a5f;
+                --accent-grad: linear-gradient(135deg, #1565c0 0%, #1e88e5 100%);
+                --success: #81c784;
+                --success-bg: #172e1c;
+                --border: #2f3340;
+                --shadow: 0 10px 32px rgba(0, 0, 0, 0.4);
+                --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 18px 14px 48px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 18px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 12px 18px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.08rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--accent-grad);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            box-shadow: 0 3px 10px rgba(13, 71, 161, 0.22);
+        }
+
+        .nav-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 14px;
+        }
+
+        .nav-links {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-link {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 10px;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text);
+            background: var(--surface-neutral);
+        }
+
+        .nav-link.current {
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            background: var(--surface-neutral);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 3px;
+            gap: 3px;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .lang-btn:hover {
+            color: var(--text);
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .lang-btn.active {
+                color: #121212;
+            }
+        }
+
+        /* Hero */
+        .hero {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 36px 32px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 1.25fr 0.95fr;
+            gap: 32px;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: 2.15rem;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin: 0 0 14px 0;
+            color: var(--text);
+        }
+
+        .hero-desc {
+            font-size: 1.03rem;
+            color: var(--muted);
+            margin: 0 0 22px 0;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .pill {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--muted);
+            background: var(--surface-neutral);
+            border: 1px solid var(--border);
+            padding: 5px 11px;
+            border-radius: 999px;
+        }
+
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            padding: 12px 18px;
+            border-radius: 13px;
+            text-decoration: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.14s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: var(--accent-grad);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(13, 71, 161, 0.22);
+        }
+
+        .btn-secondary {
+            background: var(--surface-neutral);
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-store {
+            background: var(--text);
+            color: var(--card);
+            padding: 10px 16px;
+            font-size: 0.88rem;
+        }
+
+        .store-note {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
+        /* Mockup Card */
+        .phone-frame {
+            background: var(--surface-neutral);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .mock-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 12px;
+        }
+
+        .mock-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .mock-balance {
+            font-size: 1.85rem;
+            font-weight: 800;
+            text-align: center;
+            color: var(--text);
+            margin: 4px 0 2px;
+        }
+
+        .mock-sub {
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .mock-bar {
+            display: flex;
+            height: 14px;
+            border-radius: 999px;
+            overflow: hidden;
+            background: var(--surface-neutral);
+            margin: 14px 0 8px;
+        }
+
+        .mock-seg-1 { width: 32%; background: #ff9500; }
+        .mock-seg-2 { width: 20%; background: #007aff; }
+        .mock-seg-3 { width: 14%; background: #ff2d55; }
+        .mock-seg-4 { width: 34%; background: var(--border); }
+
+        .mock-dates {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .mock-tx-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mock-tx {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+
+        .mock-tx-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mock-ico {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+
+        .mock-tx-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.25;
+        }
+
+        .mock-tx-date {
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        .mock-tx-amt {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+        }
+
+        /* Sections */
+        .section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 30px 28px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .section-head {
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.45rem;
+            line-height: 1.25;
+            margin: 0 0 6px 0;
+            color: var(--text);
+        }
+
+        .section-sub {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .feature-card {
+            background: var(--surface-neutral);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        .feature-ico {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h3 {
+            font-size: 1rem;
+            margin: 0 0 6px 0;
+            color: var(--text);
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .privacy-banner {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 16px;
+            padding: 20px 22px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .privacy-banner h3 {
+            margin: 0 0 6px 0;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        .privacy-banner p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.93rem;
+            max-width: 620px;
+        }
+
+        .bottom-cta {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .cta-card {
+            background: var(--surface-neutral);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .cta-card h3 {
+            margin: 0 0 6px 0;
+            font-size: 1.05rem;
+            color: var(--text);
+        }
+
+        .cta-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        a.inline-link {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        a.inline-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Language toggle */
+        .js-enabled .lang-section {
+            display: none;
+        }
+
+        .js-enabled .lang-section.active {
+            display: block;
+        }
+
+        .noscript-divider {
+            margin: 36px 0;
+            border: 0;
+            border-top: 2px dashed var(--border);
+        }
+
+        .js-enabled .noscript-divider {
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 10px;
+            padding: 18px 6px 0;
+            border-top: 1px solid var(--border);
+            font-size: 0.88rem;
+            color: var(--muted);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px 18px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .footer a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 860px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 26px 20px;
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px 10px 32px;
+            }
+
+            .top-bar {
+                padding: 12px 14px;
+            }
+
+            h1 {
+                font-size: 1.65rem;
+            }
+
+            .section {
+                padding: 22px 16px;
+            }
+
+            .grid-3,
+            .bottom-cta {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="top-bar">
+            <a href="index.html" class="brand" data-nav="index.html">
+                <span class="brand-logo" aria-hidden="true">KM</span>
+                <span>KoshtMate</span>
+            </a>
+
+            <div class="nav-right">
+                <nav class="nav-links" aria-label="Main navigation">
+                    <a href="index.html" class="nav-link current" data-nav="index.html" data-i18n-uk="Головна" data-i18n-en="Home">Головна</a>
+                    <a href="usermanual.html" class="nav-link" data-nav="usermanual.html" data-i18n-uk="Інструкція" data-i18n-en="User Manual">Інструкція</a>
+                    <a href="support.html" class="nav-link" data-nav="support.html" data-i18n-uk="Підтримка" data-i18n-en="Support">Підтримка</a>
+                    <a href="privacy.html" class="nav-link" data-nav="privacy.html" data-i18n-uk="Конфіденційність" data-i18n-en="Privacy">Конфіденційність</a>
+                </nav>
+                <div class="lang-switch" role="group" aria-label="Language switcher / Перемикач мови">
+                    <button type="button" class="lang-btn active" id="btn-uk" data-lang="uk" aria-pressed="true">UA</button>
+                    <button type="button" class="lang-btn" id="btn-en" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== УКРАЇНСЬКА ВЕРСІЯ ==================== -->
+        <main id="lang-uk" class="lang-section active" lang="uk">
+            <section class="hero">
+                <div>
+                    <div class="eyebrow">🛡️ Приватний облік фінансів для Android та iOS</div>
+                    <h1>Контролюйте особистий бюджет без підписок, реклами й стеження</h1>
+                    <p class="hero-desc"><strong>KoshtMate</strong> — швидкий offline-first застосунок для контролю витрат і доходів за власними бюджетними періодами. Усі ваші фінансові записи зберігаються локально на пристрої у зашифрованій базі даних SQLCipher (AES-256).</p>
+
+                    <div class="pill-row">
+                        <span class="pill">🔒 SQLCipher AES-256</span>
+                        <span class="pill">📴 100% Offline-First</span>
+                        <span class="pill">🚫 Без реклами та трекерів</span>
+                        <span class="pill">✨ Безкоштовно без пейволів</span>
+                    </div>
+
+                    <div class="cta-group">
+                        <a href="#uk-features" class="btn btn-primary">Можливості застосунку</a>
+                        <a href="support.html" class="btn btn-secondary" data-nav="support.html">Підтримка та FAQ</a>
+                    </div>
+                    <div class="store-note">Доступно для <strong>Android</strong> (Google Play) та <strong>iOS</strong> (App Store) — готується до публікації.</div>
+                </div>
+
+                <div class="phone-frame" aria-hidden="true">
+                    <div class="mock-card">
+                        <div class="mock-label">Залишок бюджету</div>
+                        <div class="mock-balance">14 250 грн</div>
+                        <div class="mock-sub">Початкова сума: 25 000 грн</div>
+                        <div class="mock-bar">
+                            <span class="mock-seg-1"></span>
+                            <span class="mock-seg-2"></span>
+                            <span class="mock-seg-3"></span>
+                            <span class="mock-seg-4"></span>
+                        </div>
+                        <div class="mock-dates">
+                            <span>1 ГРУД</span>
+                            <span>31 ГРУД</span>
+                        </div>
+                    </div>
+
+                    <div class="mock-tx-list">
+                        <div class="mock-tx">
+                            <div class="mock-tx-left">
+                                <span class="mock-ico" style="background: rgba(255, 149, 0, 0.16);">🛒</span>
+                                <div>
+                                    <div class="mock-tx-title">Продукти</div>
+                                    <div class="mock-tx-date">Сьогодні, 18:20</div>
+                                </div>
+                            </div>
+                            <div class="mock-tx-amt">-680 грн</div>
+                        </div>
+                        <div class="mock-tx">
+                            <div class="mock-tx-left">
+                                <span class="mock-ico" style="background: rgba(0, 122, 255, 0.16);">☕</span>
+                                <div>
+                                    <div class="mock-tx-title">Кава</div>
+                                    <div class="mock-tx-date">Сьогодні, 09:45</div>
+                                </div>
+                            </div>
+                            <div class="mock-tx-amt">-95 грн</div>
+                        </div>
+                        <div class="mock-tx">
+                            <div class="mock-tx-left">
+                                <span class="mock-ico" style="background: rgba(255, 45, 85, 0.16);">🔄</span>
+                                <div>
+                                    <div class="mock-tx-title">Інтернет (регулярний)</div>
+                                    <div class="mock-tx-date">Щомісяця 1-го</div>
+                                </div>
+                            </div>
+                            <div class="mock-tx-amt">-350 грн</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="uk-features" class="section">
+                <div class="section-head">
+                    <h2>Усе необхідне для щоденного контролю витрат</h2>
+                    <p class="section-sub">Простий інтерфейс без перевантаження — від швидкого запису за 3 секунди до підсумкового звіту періоду.</p>
+                </div>
+
+                <div class="grid-3">
+                    <article class="feature-card">
+                        <div class="feature-ico" aria-hidden="true">📅</div>
+                        <h3>Гнучкі бюджетні періоди</h3>
+                        <p>Задавайте власні дати початку й завершення періоду (наприклад, від зарплати до зарплати) та переносьте залишок на наступний цикл.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-ico" aria-hidden="true">💸</div>
+                        <h3>Швидкий ввід і автоплатежі</h3>
+                        <p>Зручний Numpad для миттєвого додавання сум, свайпи для редагування та видалення, власні категорії й автоматичні щомісячні платежі.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-ico" aria-hidden="true">📊</div>
+                        <h3>Наочна аналітика та звіти</h3>
+                        <p>Кільцева діаграма витрат, деталізація за категоріями, найбільша транзакція, середня витрата на день та історія закритих періодів.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-ico" aria-hidden="true">🔐</div>
+                        <h3>Локальне шифрування та біометрія</h3>
+                        <p>База даних шифрується через SQLCipher (AES-256) з ключем у Android Keystore / iOS Keychain. Доступ можна захистити Face ID, відбитком або PIN-кодом.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-ico" aria-hidden="true">☁️</div>
+                        <h3>Опційний бекап у Google Drive</h3>
+                        <p>За бажанням створюйте резервну копію у прихованій папці <code>appDataFolder</code> вашого особистого Google Drive із попереднім шифруванням AES-256-GCM на пристрої.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-ico" aria-hidden="true">🎨</div>
+                        <h3>Персоналізація та комфорт</h3>
+                        <p>Світла, темна й системна теми, миттєве перемикання мови (UA / EN / RU), вибір валюти (UAH / USD / EUR) та локальні вечірні нагадування о 21:00.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="privacy-banner">
+                    <div>
+                        <h3>Ваші фінанси належать лише вам</h3>
+                        <p>KoshtMate не має власних серверів, не продає дані, не показує рекламу й не містить аналітичних трекерів. Ви самі вирішуєте, чи створювати зашифровану копію у власному Google Drive.</p>
+                    </div>
+                    <a href="privacy.html" class="btn btn-secondary" data-nav="privacy.html">Політика конфіденційності →</a>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="bottom-cta">
+                    <div class="cta-card">
+                        <div>
+                            <h3>💬 Питання або пропозиції?</h3>
+                            <p>Перегляньте відповіді на часті запитання про перенесення даних, регулярні платежі та безпеку або напишіть розробнику напряму.</p>
+                        </div>
+                        <div>
+                            <a href="support.html" class="btn btn-primary" data-nav="support.html">Перейти до підтримки</a>
+                        </div>
+                    </div>
+
+                    <div class="cta-card">
+                        <div>
+                            <h3>✉️ Прямий контакт розробника</h3>
+                            <p>Маєте відгук чи помітили помилку? Напишіть на <a class="inline-link" href="mailto:KoshtMate@gmail.com">KoshtMate@gmail.com</a> або в Telegram <a class="inline-link" href="https://t.me/sir_andy_tg" target="_blank" rel="noopener noreferrer">@sir_andy_tg</a>.</p>
+                        </div>
+                        <div>
+                            <a href="mailto:KoshtMate@gmail.com?subject=KoshtMate%20Feedback" class="btn btn-secondary">Написати на пошту</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <hr class="noscript-divider" aria-hidden="true">
+
+        <!-- ==================== ENGLISH VERSION ==================== -->
+        <main id="lang-en" class="lang-section" lang="en">
+            <section class="hero">
+                <div>
+                    <div class="eyebrow">🛡️ Private Personal Finance for Android &amp; iOS</div>
+                    <h1>Track your personal budget without subscriptions, ads, or tracking</h1>
+                    <p class="hero-desc"><strong>KoshtMate</strong> is a fast, offline-first personal finance app built around flexible budget periods. All of your financial records stay locally on your device inside an encrypted SQLCipher (AES-256) database.</p>
+
+                    <div class="pill-row">
+                        <span class="pill">🔒 SQLCipher AES-256</span>
+                        <span class="pill">📴 100% Offline-First</span>
+                        <span class="pill">🚫 No Ads or Trackers</span>
+                        <span class="pill">✨ Free, No Paywalls</span>
+                    </div>
+
+                    <div class="cta-group">
+                        <a href="#en-features" class="btn btn-primary">Explore Features</a>
+                        <a href="support.html" class="btn btn-secondary" data-nav="support.html">Support &amp; FAQ</a>
+                    </div>
+                    <div class="store-note">Built for <strong>Android</strong> (Google Play) and <strong>iOS</strong> (App Store) — coming soon.</div>
+                </div>
+
+                <div class="phone-frame" aria-hidden="true">
+                    <div class="mock-card">
+                        <div class="mock-label">Remaining Balance</div>
+                        <div class="mock-balance">$1,425</div>
+                        <div class="mock-sub">Initial budget: $2,500</div>
+                        <div class="mock-bar">
+                            <span class="mock-seg-1"></span>
+                            <span class="mock-seg-2"></span>
+                            <span class="mock-seg-3"></span>
+                            <span class="mock-seg-4"></span>
+                        </div>
+                        <div class="mock-dates">
+                            <span>1 DEC</span>
+                            <span>31 DEC</span>
+                        </div>
+                    </div>
+
+                    <div class="mock-tx-list">
+                        <div class="mock-tx">
+                            <div class="mock-tx-left">
+                                <span class="mock-ico" style="background: rgba(255, 149, 0, 0.16);">🛒</span>
+                                <div>
+                                    <div class="mock-tx-title">Groceries</div>
+                                    <div class="mock-tx-date">Today, 18:20</div>
+                                </div>
+                            </div>
+                            <div class="mock-tx-amt">-$68</div>
+                        </div>
+                        <div class="mock-tx">
+                            <div class="mock-tx-left">
+                                <span class="mock-ico" style="background: rgba(0, 122, 255, 0.16);">☕</span>
+                                <div>
+                                    <div class="mock-tx-title">Coffee</div>
+                                    <div class="mock-tx-date">Today, 09:45</div>
+                                </div>
+                            </div>
+                            <div class="mock-tx-amt">-$5</div>
+                        </div>
+                        <div class="mock-tx">
+                            <div class="mock-tx-left">
+                                <span class="mock-ico" style="background: rgba(255, 45, 85, 0.16);">🔄</span>
+                                <div>
+                                    <div class="mock-tx-title">Internet (recurring)</div>
+                                    <div class="mock-tx-date">Monthly on day 1</div>
+                                </div>
+                            </div>
+                            <div class="mock-tx-amt">-$35</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="en-features" class="section">
+                <div class="section-head">
+                    <h2>Everything you need for effortless daily budgeting</h2>
+                    <p class="section-sub">Clean, distraction-free design — from 3-second expense entry to clear end-of-period reports.</p>
+                </div>
+
+                <div class="grid-3">
+                    <article class="feature-card">
+                        <div class="feature-ico" aria-hidden="true">📅</div>
+                        <h3>Flexible Budget Periods</h3>
+                        <p>Set custom start and end dates matching your pay cycle and carry over remaining balances seamlessly into the next period.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-ico" aria-hidden="true">💸</div>
+                        <h3>Fast Entry &amp; Recurring Payments</h3>
+                        <p>Custom numpad for instant entry, swipe-to-edit/delete actions, customizable categories with icons &amp; colors, and automated monthly templates.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-ico" aria-hidden="true">📊</div>
+                        <h3>Clear Analytics &amp; Reports</h3>
+                        <p>Donut chart breakdown by category, largest single expense, most frequent category, daily average spending, and closed period archive.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-ico" aria-hidden="true">🔐</div>
+                        <h3>Local Encryption &amp; Biometrics</h3>
+                        <p>Your SQLite database is encrypted with SQLCipher (AES-256) using a key stored in Android Keystore / iOS Keychain, plus Face ID / Touch ID / PIN lock.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-ico" aria-hidden="true">☁️</div>
+                        <h3>Optional Google Drive Backup</h3>
+                        <p>Optionally back up an AES-256-GCM encrypted snapshot directly to your personal Google Drive hidden <code>appDataFolder</code> — with zero developer servers.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-ico" aria-hidden="true">🎨</div>
+                        <h3>Personalized Experience</h3>
+                        <p>Light, dark, and system themes, instant language switching (EN / UA / RU), currency selection (UAH / USD / EUR), and local 21:00 reminders.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="privacy-banner">
+                    <div>
+                        <h3>Your finances belong only to you</h3>
+                        <p>KoshtMate runs no backend servers, never sells data, shows zero ads, and includes no analytics SDKs. Cloud backup to your own Google Drive is strictly optional.</p>
+                    </div>
+                    <a href="privacy.html" class="btn btn-secondary" data-nav="privacy.html">Privacy Policy →</a>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="bottom-cta">
+                    <div class="cta-card">
+                        <div>
+                            <h3>💬 Questions or Need Help?</h3>
+                            <p>Browse our FAQ covering device migration, recurring payments, backups, and data deletion, or reach out directly to the developer.</p>
+                        </div>
+                        <div>
+                            <a href="support.html" class="btn btn-primary" data-nav="support.html">Go to Support</a>
+                        </div>
+                    </div>
+
+                    <div class="cta-card">
+                        <div>
+                            <h3>✉️ Direct Developer Contact</h3>
+                            <p>Have feedback or spotted a bug? Email <a class="inline-link" href="mailto:KoshtMate@gmail.com">KoshtMate@gmail.com</a> or message on Telegram <a class="inline-link" href="https://t.me/sir_andy_tg" target="_blank" rel="noopener noreferrer">@sir_andy_tg</a>.</p>
+                        </div>
+                        <div>
+                            <a href="mailto:KoshtMate@gmail.com?subject=KoshtMate%20Feedback" class="btn btn-secondary">Send Email</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>© 2026 Andrii Hrankin — KoshtMate</span>
+            <div class="footer-links">
+                <a href="index.html" data-nav="index.html" data-i18n-uk="Головна" data-i18n-en="Home">Головна</a>
+                <a href="usermanual.html" data-nav="usermanual.html" data-i18n-uk="Інструкція" data-i18n-en="User Manual">Інструкція</a>
+                <a href="support.html" data-nav="support.html" data-i18n-uk="Підтримка" data-i18n-en="Support">Підтримка</a>
+                <a href="privacy.html" data-nav="privacy.html" data-i18n-uk="Політика конфіденційності" data-i18n-en="Privacy Policy">Політика конфіденційності</a>
+                <a href="mailto:KoshtMate@gmail.com">KoshtMate@gmail.com</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        (function () {
+            document.documentElement.classList.add("js-enabled");
+
+            var sections = {
+                uk: document.getElementById("lang-uk"),
+                en: document.getElementById("lang-en")
+            };
+            var buttons = {
+                uk: document.getElementById("btn-uk"),
+                en: document.getElementById("btn-en")
+            };
+
+            function setLanguage(lang) {
+                if (lang !== "uk" && lang !== "en") lang = "uk";
+
+                Object.keys(sections).forEach(function (key) {
+                    var isActive = key === lang;
+                    sections[key].classList.toggle("active", isActive);
+                    buttons[key].classList.toggle("active", isActive);
+                    buttons[key].setAttribute("aria-pressed", isActive ? "true" : "false");
+                });
+
+                document.querySelectorAll("[data-i18n-uk]").forEach(function (el) {
+                    el.textContent = lang === "en"
+                        ? el.getAttribute("data-i18n-en")
+                        : el.getAttribute("data-i18n-uk");
+                });
+
+                document.querySelectorAll("[data-nav]").forEach(function (link) {
+                    var base = link.getAttribute("data-nav");
+                    link.setAttribute("href", base + "?lang=" + lang);
+                });
+
+                document.documentElement.lang = lang;
+                document.title = lang === "en"
+                    ? "KoshtMate — Private Personal Finance & Budget Tracker"
+                    : "KoshtMate — Приватний облік особистих фінансів та бюджету";
+            }
+
+            buttons.uk.addEventListener("click", function () { setLanguage("uk"); });
+            buttons.en.addEventListener("click", function () { setLanguage("en"); });
+
+            var params = new URLSearchParams(window.location.search);
+            var urlLang = (params.get("lang") || "").toLowerCase();
+            if (urlLang === "en" || urlLang === "uk") {
+                setLanguage(urlLang);
+            } else {
+                var browserLang = (navigator.language || "uk").toLowerCase();
+                setLanguage(browserLang.startsWith("uk") || browserLang.startsWith("ru") ? "uk" : "en");
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Служба підтримки KoshtMate: часті питання, відновлення резервної копії, видалення даних та контакти розробника.">
+    <title>KoshtMate — Підтримка / Support</title>
+    <style>
+        :root {
+            --bg: #f5f6f8;
+            --card: #ffffff;
+            --surface: #f0f4fa;
+            --surface-neutral: #f5f6f8;
+            --text: #1c1e21;
+            --muted: #525866;
+            --accent: #0d47a1;
+            --accent-hover: #09357a;
+            --accent-soft: #e3f2fd;
+            --accent-grad: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
+            --success: #1b5e20;
+            --success-bg: #e8f5e9;
+            --border: #e2e6ec;
+            --code-bg: #eef1f6;
+            --shadow: 0 8px 28px rgba(13, 71, 161, 0.07);
+            --shadow-sm: 0 3px 12px rgba(13, 71, 161, 0.05);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #121212;
+                --card: #1e2026;
+                --surface: #1b2838;
+                --surface-neutral: #262932;
+                --text: #f3f4f6;
+                --muted: #a6adbb;
+                --accent: #64b5f6;
+                --accent-hover: #90caf9;
+                --accent-soft: #1e3a5f;
+                --accent-grad: linear-gradient(135deg, #1565c0 0%, #1e88e5 100%);
+                --success: #81c784;
+                --success-bg: #172e1c;
+                --border: #2f3340;
+                --code-bg: #2a2e39;
+                --shadow: 0 10px 32px rgba(0, 0, 0, 0.4);
+                --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            margin: 0;
+            padding: 18px 14px 48px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 18px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 12px 18px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.08rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--accent-grad);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            box-shadow: 0 3px 10px rgba(13, 71, 161, 0.22);
+        }
+
+        .nav-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 14px;
+        }
+
+        .nav-links {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-link {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 10px;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text);
+            background: var(--surface-neutral);
+        }
+
+        .nav-link.current {
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            background: var(--surface-neutral);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 3px;
+            gap: 3px;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .lang-btn:hover {
+            color: var(--text);
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .lang-btn.active {
+                color: #121212;
+            }
+        }
+
+        /* Cards & Sections */
+        .section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 1.85rem;
+            line-height: 1.22;
+            margin: 0 0 10px 0;
+            color: var(--text);
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            line-height: 1.3;
+            margin: 0 0 14px 0;
+            color: var(--text);
+        }
+
+        p {
+            margin: 0 0 12px 0;
+            color: var(--muted);
+        }
+
+        strong {
+            color: var(--text);
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: var(--accent-hover);
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+            font-size: 0.86em;
+            background: var(--code-bg);
+            color: var(--text);
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .contact-card {
+            background: var(--surface-neutral);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .contact-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .contact-value {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--accent);
+            word-break: break-all;
+            margin-bottom: 6px;
+        }
+
+        .contact-hint {
+            font-size: 0.86rem;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            padding: 10px 15px;
+            border-radius: 11px;
+            text-decoration: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform 0.14s ease, opacity 0.14s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-grad);
+            color: #ffffff;
+        }
+
+        .btn-secondary {
+            background: var(--card);
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .copy-status {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--success);
+            display: none;
+            align-items: center;
+        }
+
+        .copy-status.visible {
+            display: inline-flex;
+        }
+
+        /* Checklist box */
+        .checklist {
+            background: var(--surface);
+            border-left: 4px solid var(--accent);
+            border-radius: 14px;
+            padding: 16px 18px;
+        }
+
+        .checklist ul {
+            margin: 8px 0 0 0;
+            padding-left: 20px;
+            color: var(--muted);
+        }
+
+        .checklist li {
+            margin-bottom: 6px;
+            font-size: 0.93rem;
+        }
+
+        .checklist li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* FAQ Accordion */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        details.faq-item {
+            background: var(--surface-neutral);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        details.faq-item summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 15px 18px;
+            font-weight: 700;
+            font-size: 0.97rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        details.faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.faq-item summary::after {
+            content: "+";
+            font-size: 1.25rem;
+            line-height: 1;
+            color: var(--accent);
+            flex-shrink: 0;
+            transition: transform 0.16s ease;
+        }
+
+        details.faq-item[open] summary::after {
+            content: "−";
+        }
+
+        .faq-body {
+            padding: 0 18px 16px;
+            color: var(--muted);
+            font-size: 0.93rem;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+        }
+
+        .faq-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-body ol,
+        .faq-body ul {
+            margin: 6px 0 8px 0;
+            padding-left: 20px;
+        }
+
+        .faq-body li {
+            margin-bottom: 5px;
+        }
+
+        /* Language toggle */
+        .js-enabled .lang-section {
+            display: none;
+        }
+
+        .js-enabled .lang-section.active {
+            display: block;
+        }
+
+        .noscript-divider {
+            margin: 36px 0;
+            border: 0;
+            border-top: 2px dashed var(--border);
+        }
+
+        .js-enabled .noscript-divider {
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 10px;
+            padding: 18px 6px 0;
+            border-top: 1px solid var(--border);
+            font-size: 0.88rem;
+            color: var(--muted);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px 18px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .footer a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 680px) {
+            body {
+                padding: 12px 10px 32px;
+            }
+
+            .section {
+                padding: 20px 16px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="top-bar">
+            <a href="index.html" class="brand" data-nav="index.html">
+                <span class="brand-logo" aria-hidden="true">KM</span>
+                <span>KoshtMate</span>
+            </a>
+
+            <div class="nav-right">
+                <nav class="nav-links" aria-label="Main navigation">
+                    <a href="index.html" class="nav-link" data-nav="index.html" data-i18n-uk="Головна" data-i18n-en="Home">Головна</a>
+                    <a href="usermanual.html" class="nav-link" data-nav="usermanual.html" data-i18n-uk="Інструкція" data-i18n-en="User Manual">Інструкція</a>
+                    <a href="support.html" class="nav-link current" data-nav="support.html" data-i18n-uk="Підтримка" data-i18n-en="Support">Підтримка</a>
+                    <a href="privacy.html" class="nav-link" data-nav="privacy.html" data-i18n-uk="Конфіденційність" data-i18n-en="Privacy">Конфіденційність</a>
+                </nav>
+                <div class="lang-switch" role="group" aria-label="Language switcher / Перемикач мови">
+                    <button type="button" class="lang-btn active" id="btn-uk" data-lang="uk" aria-pressed="true">UA</button>
+                    <button type="button" class="lang-btn" id="btn-en" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== УКРАЇНСЬКА ВЕРСІЯ ==================== -->
+        <main id="lang-uk" class="lang-section active" lang="uk">
+            <section class="section">
+                <div class="eyebrow">🛠️ Центр підтримки KoshtMate</div>
+                <h1>Як ми можемо допомогти?</h1>
+                <p>Якщо у вас виникли запитання щодо роботи <strong>KoshtMate</strong>, резервного копіювання, перенесення даних на новий телефон або ви знайшли помилку — перегляньте відповіді нижче або зв'яжіться з розробником напряму. Зазвичай ми відповідаємо протягом <strong>1–3 робочих днів</strong>.</p>
+
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <div>
+                            <div class="contact-title">✉️ Електронна пошта</div>
+                            <div class="contact-value">KoshtMate@gmail.com</div>
+                            <p class="contact-hint">Основний канал для звернень щодо технічної підтримки, конфіденційності та пропозицій.</p>
+                        </div>
+                        <div class="btn-row">
+                            <a href="mailto:KoshtMate@gmail.com?subject=KoshtMate%20Support" class="btn btn-primary">Написати лист</a>
+                            <button type="button" class="btn btn-secondary copy-email-btn" data-copied="Скопійовано ✓">Скопіювати email</button>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div>
+                            <div class="contact-title">💬 Telegram розробника</div>
+                            <div class="contact-value">@sir_andy_tg</div>
+                            <p class="contact-hint">Швидкий зв'язок із розробником Андрієм Гранкіним для відгуків та ідей щодо покращення.</p>
+                        </div>
+                        <div class="btn-row">
+                            <a href="https://t.me/sir_andy_tg" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Відкрити Telegram →</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Що вказати у зверненні про помилку</h2>
+                <div class="checklist">
+                    <p>Щоб ми змогли допомогти максимально швидко, додайте до повідомлення:</p>
+                    <ul>
+                        <li><strong>Модель пристрою та версію ОС</strong> (наприклад, Samsung Galaxy S24 / Android 15 або iPhone 15 / iOS 18).</li>
+                        <li><strong>Версію KoshtMate</strong> (можна подивитися у застосунку: <em>Налаштування → Про застосунок</em>).</li>
+                        <li><strong>Короткий опис проблеми</strong> та кроки, які призвели до неї (скріншот екрана дуже допоможе).</li>
+                        <li><strong>Важливо:</strong> будь ласка, не надсилайте в листах конфіденційні персональні чи банківські дані.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Часті запитання (FAQ)</h2>
+                <div class="faq-list">
+                    <details class="faq-item" open>
+                        <summary>Чи працює KoshtMate без підключення до Інтернету?</summary>
+                        <div class="faq-body">
+                            <p>Так. Увесь основний функціонал — створення бюджетних періодів, додавання витрат і доходів, регулярні платежі, категорії, звіти та біометричний захист — працює на 100% офлайн. Інтернет потрібен лише для опційного резервного копіювання у ваш Google Drive та автоматичного перекладу назв нових категорій.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Як перенести дані KoshtMate на новий смартфон?</summary>
+                        <div class="faq-body">
+                            <ol>
+                                <li>На старому пристрої відкрийте екран <strong>«Акаунт»</strong> (іконка профілю вгорі головного екрана), створіть профіль, увімкніть синхронізацію та натисніть <strong>«Створити резервну копію»</strong>.</li>
+                                <li>Встановіть KoshtMate на новому пристрої та відкрийте екран <strong>«Акаунт»</strong>.</li>
+                                <li>Введіть <strong>ту саму адресу електронної пошти</strong>, що використовувалася у профілі на старому пристрої, натисніть <strong>«Відновити з хмари»</strong> та увійдіть у той самий обліковий запис Google.</li>
+                            </ol>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Помилка розшифрування під час відновлення з Google Drive — що робити?</summary>
+                        <div class="faq-body">
+                            <p>Файл резервної копії шифрується на пристрої алгоритмом <strong>AES-256-GCM</strong> із ключем, що обчислюється на основі адреси електронної пошти, зазначеної у вашому профілі KoshtMate. Якщо під час відновлення ви ввели інший email (або зробили друкарську помилку), розшифрування завершиться помилкою. Перевірте правильність email і переконайтеся, що авторизуєтесь у тому ж Google-акаунті, куди зберігався бекап.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Чому зникли старі закриті бюджетні періоди?</summary>
+                        <div class="faq-body">
+                            <p>Для підтримання швидкодії та мінімізації обсягу локальної бази даних KoshtMate автоматично видаляє закриті бюджетні періоди (разом із їхніми транзакціями та звітами), дата завершення яких минула понад <strong>6 місяців</strong> тому.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Як працюють регулярні (щомісячні) платежі?</summary>
+                        <div class="faq-body">
+                            <p>Коли ви створюєте транзакцію з позначкою «Регулярна» та обираєте число місяця (1–31), KoshtMate зберігає шаблон і автоматично додає відповідну транзакцію, щойно настає запланована дата в межах активного бюджетного періоду. Якщо обрано, наприклад, 31-ше число, у коротших місяцях (лютий, квітень тощо) платіж буде проведено в останній день місяця.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Чому не приходить вечірнє нагадування о 21:00?</summary>
+                        <div class="faq-body">
+                            <ul>
+                                <li>Якщо ви вже додали хоча б одну транзакцію сьогодні, KoshtMate автоматично переносить нагадування на завтра, щоб не турбувати вас зайвий раз.</li>
+                                <li>Перевірте, чи увімкнений перемикач сповіщень у розділі <em>Налаштування → Сповіщення</em> та чи надано дозвіл на сповіщення (і точні будильники на Android) у системних налаштуваннях пристрою.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Як видалити мій профіль, хмарну копію та всі локальні дані?</summary>
+                        <div class="faq-body">
+                            <p>Ви можете видалити профіль та зашифровану копію в Google Drive безпосередньо на екрані <strong>«Акаунт»</strong> у застосунку. Щоб повністю видалити всі локальні фінансові дані, видаліть застосунок з пристрою (або очистьте його дані в налаштуваннях Android). Докладна покрокова інструкція (включно з відкликанням доступу через Google Account) наведена у <a href="privacy.html#uk-deletion" data-nav="privacy.html#uk-deletion">розділі 8 Політики конфіденційності</a>.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+        </main>
+
+        <hr class="noscript-divider" aria-hidden="true">
+
+        <!-- ==================== ENGLISH VERSION ==================== -->
+        <main id="lang-en" class="lang-section" lang="en">
+            <section class="section">
+                <div class="eyebrow">🛠️ KoshtMate Support Center</div>
+                <h1>How can we help?</h1>
+                <p>If you have questions about <strong>KoshtMate</strong>, cloud backups, moving your data to a new phone, or if you've encountered a bug — check the FAQ below or contact the developer directly. We typically respond within <strong>1–3 business days</strong>.</p>
+
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <div>
+                            <div class="contact-title">✉️ Email Support</div>
+                            <div class="contact-value">KoshtMate@gmail.com</div>
+                            <p class="contact-hint">Primary contact for technical support, privacy inquiries, and feature feedback.</p>
+                        </div>
+                        <div class="btn-row">
+                            <a href="mailto:KoshtMate@gmail.com?subject=KoshtMate%20Support" class="btn btn-primary">Send Email</a>
+                            <button type="button" class="btn btn-secondary copy-email-btn" data-copied="Copied ✓">Copy Email</button>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div>
+                            <div class="contact-title">💬 Developer Telegram</div>
+                            <div class="contact-value">@sir_andy_tg</div>
+                            <p class="contact-hint">Direct channel to reach developer Andrii Hrankin with feedback or suggestions.</p>
+                        </div>
+                        <div class="btn-row">
+                            <a href="https://t.me/sir_andy_tg" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Open Telegram →</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>What to include when reporting an issue</h2>
+                <div class="checklist">
+                    <p>To help us resolve your issue faster, please include:</p>
+                    <ul>
+                        <li><strong>Device model &amp; OS version</strong> (e.g., Pixel 9 / Android 15 or iPhone 15 / iOS 18).</li>
+                        <li><strong>KoshtMate app version</strong> (found in <em>Settings → About</em>).</li>
+                        <li><strong>Brief description of the issue</strong> and steps to reproduce it (screenshots are very helpful).</li>
+                        <li><strong>Important:</strong> Please do not include sensitive personal or banking details in your email.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Frequently Asked Questions (FAQ)</h2>
+                <div class="faq-list">
+                    <details class="faq-item" open>
+                        <summary>Does KoshtMate work offline?</summary>
+                        <div class="faq-body">
+                            <p>Yes. All core features — budget periods, adding expenses and income, recurring payments, categories, analytics reports, and biometric lock — work 100% offline. Internet access is only used for optional Google Drive backup and automatic translation of newly created category names.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>How do I transfer my KoshtMate data to a new phone?</summary>
+                        <div class="faq-body">
+                            <ol>
+                                <li>On your old device, open the <strong>Account</strong> screen (profile icon in the top bar of the home screen), create a profile, enable sync, and tap <strong>Back Up Now</strong>.</li>
+                                <li>Install KoshtMate on your new device and open the <strong>Account</strong> screen.</li>
+                                <li>Enter the <strong>exact same email address</strong> used in your profile on the old device, tap <strong>Restore from Cloud</strong>, and sign in with the same Google account.</li>
+                            </ol>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Decryption failed when restoring from Google Drive — why?</summary>
+                        <div class="faq-body">
+                            <p>Your backup is encrypted on-device with <strong>AES-256-GCM</strong> using a key derived from the email address saved in your KoshtMate profile. If you enter a different email address (or a typo) when restoring, decryption will fail. Double-check the email address and ensure you are signed into the same Google account that holds your backup.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Why were older closed budget periods removed?</summary>
+                        <div class="faq-body">
+                            <p>To keep the local database fast and lightweight, KoshtMate automatically cleans up closed budget periods (along with their associated transactions and reports) whose end date is older than <strong>6 months</strong>.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>How do recurring monthly payments work?</summary>
+                        <div class="faq-body">
+                            <p>When you mark a transaction as "Recurring" and pick a day of the month (1–31), KoshtMate saves a template and automatically creates the transaction once the due date arrives within an active budget period. For shorter months (e.g., if day 31 is chosen in February or April), the payment is applied on the last day of that month.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Why didn't I receive the 21:00 evening reminder?</summary>
+                        <div class="faq-body">
+                            <ul>
+                                <li>If you already logged at least one transaction today, KoshtMate automatically reschedules the reminder for tomorrow so you aren't notified unnecessarily.</li>
+                                <li>Verify that reminders are enabled under <em>Settings → Notifications</em> and that notification permissions (and exact alarms on Android) are allowed in your device's system settings.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>How can I delete my profile, cloud backup, and local data?</summary>
+                        <div class="faq-body">
+                            <p>You can delete your profile and encrypted Google Drive backup directly from the <strong>Account</strong> screen inside the app. To permanently remove all local financial data, uninstall the app (or clear app data in Android Settings). For complete step-by-step instructions — including revoking Google access externally — see <a href="privacy.html#en-deletion" data-nav="privacy.html#en-deletion">Section 8 of our Privacy Policy</a>.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>© 2026 Andrii Hrankin — KoshtMate</span>
+            <div class="footer-links">
+                <a href="index.html" data-nav="index.html" data-i18n-uk="Головна" data-i18n-en="Home">Головна</a>
+                <a href="usermanual.html" data-nav="usermanual.html" data-i18n-uk="Інструкція" data-i18n-en="User Manual">Інструкція</a>
+                <a href="support.html" data-nav="support.html" data-i18n-uk="Підтримка" data-i18n-en="Support">Підтримка</a>
+                <a href="privacy.html" data-nav="privacy.html" data-i18n-uk="Політика конфіденційності" data-i18n-en="Privacy Policy">Політика конфіденційності</a>
+                <a href="mailto:KoshtMate@gmail.com">KoshtMate@gmail.com</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        (function () {
+            document.documentElement.classList.add("js-enabled");
+
+            var sections = {
+                uk: document.getElementById("lang-uk"),
+                en: document.getElementById("lang-en")
+            };
+            var buttons = {
+                uk: document.getElementById("btn-uk"),
+                en: document.getElementById("btn-en")
+            };
+
+            function setLanguage(lang) {
+                if (lang !== "uk" && lang !== "en") lang = "uk";
+
+                Object.keys(sections).forEach(function (key) {
+                    var isActive = key === lang;
+                    sections[key].classList.toggle("active", isActive);
+                    buttons[key].classList.toggle("active", isActive);
+                    buttons[key].setAttribute("aria-pressed", isActive ? "true" : "false");
+                });
+
+                document.querySelectorAll("[data-i18n-uk]").forEach(function (el) {
+                    el.textContent = lang === "en"
+                        ? el.getAttribute("data-i18n-en")
+                        : el.getAttribute("data-i18n-uk");
+                });
+
+                document.querySelectorAll("[data-nav]").forEach(function (link) {
+                    var raw = link.getAttribute("data-nav");
+                    var parts = raw.split("#");
+                    var url = parts[0] + "?lang=" + lang + (parts[1] ? "#" + parts[1] : "");
+                    link.setAttribute("href", url);
+                });
+
+                document.documentElement.lang = lang;
+                document.title = lang === "en"
+                    ? "KoshtMate — Support & FAQ"
+                    : "KoshtMate — Підтримка та FAQ";
+            }
+
+            buttons.uk.addEventListener("click", function () { setLanguage("uk"); });
+            buttons.en.addEventListener("click", function () { setLanguage("en"); });
+
+            document.querySelectorAll(".copy-email-btn").forEach(function (btn) {
+                var originalText = btn.textContent;
+                btn.addEventListener("click", function () {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText("KoshtMate@gmail.com").then(function () {
+                            btn.textContent = btn.getAttribute("data-copied");
+                            setTimeout(function () { btn.textContent = originalText; }, 1800);
+                        });
+                    }
+                });
+            });
+
+            var params = new URLSearchParams(window.location.search);
+            var urlLang = (params.get("lang") || "").toLowerCase();
+            if (urlLang === "en" || urlLang === "uk") {
+                setLanguage(urlLang);
+            } else {
+                var browserLang = (navigator.language || "uk").toLowerCase();
+                setLanguage(browserLang.startsWith("uk") || browserLang.startsWith("ru") ? "uk" : "en");
+            }
+        })();
+    </script>
+</body>
+</html>

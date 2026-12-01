@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>KoshtMate — Політика конфіденційності / Privacy Policy</title>
+    <style>
+        :root {
+            --bg: #f5f6f8;
+            --card: #ffffff;
+            --surface: #f0f4fa;
+            --surface-neutral: #f5f6f8;
+            --text: #1c1e21;
+            --muted: #525866;
+            --accent: #0d47a1;
+            --accent-hover: #09357a;
+            --accent-soft: #e3f2fd;
+            --accent-grad: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
+            --success-bg: #e8f5e9;
+            --success-text: #1b5e20;
+            --warn-bg: #fff8e1;
+            --warn-border: #ffb300;
+            --border: #e2e6ec;
+            --code-bg: #eef1f6;
+            --shadow: 0 6px 24px rgba(13, 71, 161, 0.06);
+            --shadow-sm: 0 3px 12px rgba(13, 71, 161, 0.05);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #121212;
+                --card: #1e2026;
+                --surface: #1b2838;
+                --surface-neutral: #262932;
+                --text: #f3f4f6;
+                --muted: #a6adbb;
+                --accent: #64b5f6;
+                --accent-hover: #90caf9;
+                --accent-soft: #1e3a5f;
+                --accent-grad: linear-gradient(135deg, #1565c0 0%, #1e88e5 100%);
+                --success-bg: #172e1c;
+                --success-text: #81c784;
+                --warn-bg: #2c2411;
+                --warn-border: #ffb74d;
+                --border: #2f3340;
+                --code-bg: #2a2e39;
+                --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+                --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            margin: 0;
+            padding: 18px 14px 48px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .policy-card {
+            background: var(--card);
+            padding: 28px 28px 34px;
+            border-radius: 22px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 18px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 12px 18px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.08rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .brand:hover {
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--accent-grad);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            box-shadow: 0 3px 10px rgba(13, 71, 161, 0.22);
+        }
+
+        .nav-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 14px;
+        }
+
+        .nav-links {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-link {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 10px;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text);
+            background: var(--surface-neutral);
+            text-decoration: none;
+        }
+
+        .nav-link.current {
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            background: var(--surface-neutral);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 3px;
+            gap: 3px;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .lang-btn:hover {
+            color: var(--text);
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .lang-btn.active {
+                color: #121212;
+            }
+        }
+
+        h1 {
+            font-size: 1.7rem;
+            line-height: 1.25;
+            margin: 0 0 8px 0;
+            color: var(--accent);
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 22px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin: 18px 0 26px;
+        }
+
+        .summary-card {
+            background: var(--surface-neutral);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+
+        .summary-card strong {
+            display: block;
+            font-size: 0.94rem;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+
+        .summary-card span {
+            font-size: 0.86rem;
+            color: var(--muted);
+            display: block;
+            line-height: 1.45;
+        }
+
+        h2 {
+            font-size: 1.22rem;
+            line-height: 1.35;
+            margin: 30px 0 10px 0;
+            padding-top: 8px;
+            color: var(--text);
+            border-top: 1px solid var(--border);
+        }
+
+        h2.first-heading {
+            border-top: none;
+            padding-top: 0;
+            margin-top: 22px;
+        }
+
+        h3 {
+            font-size: 1.02rem;
+            margin: 18px 0 8px 0;
+            color: var(--text);
+        }
+
+        p {
+            margin: 0 0 12px 0;
+            color: var(--muted);
+        }
+
+        ul, ol {
+            margin: 0 0 14px 0;
+            padding-left: 22px;
+            color: var(--muted);
+        }
+
+        li {
+            margin-bottom: 7px;
+        }
+
+        strong {
+            color: var(--text);
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: var(--accent-hover);
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+            font-size: 0.86em;
+            background: var(--code-bg);
+            color: var(--text);
+            padding: 2px 6px;
+            border-radius: 6px;
+            word-break: break-word;
+        }
+
+        .callout {
+            background: var(--surface);
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin: 16px 0;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0;
+        }
+
+        .callout-warn {
+            background: var(--warn-bg);
+            border-left-color: var(--warn-border);
+        }
+
+        .callout-success {
+            background: var(--success-bg);
+            border-left-color: var(--success-text);
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+            font-size: 0.96rem;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 12px 0 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--surface-neutral);
+            color: var(--text);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        td {
+            color: var(--muted);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .toc {
+            background: var(--surface-neutral);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-bottom: 22px;
+        }
+
+        .toc-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .toc ol {
+            margin: 0;
+            padding-left: 18px;
+            columns: 2;
+            column-gap: 24px;
+            font-size: 0.92rem;
+        }
+
+        .toc li {
+            break-inside: avoid;
+            margin-bottom: 5px;
+        }
+
+        .js-enabled .lang-section {
+            display: none;
+        }
+
+        .js-enabled .lang-section.active {
+            display: block;
+        }
+
+        .noscript-divider {
+            margin: 40px 0;
+            border: 0;
+            border-top: 2px dashed var(--border);
+        }
+
+        .js-enabled .noscript-divider {
+            display: none;
+        }
+
+        .footer {
+            margin-top: 10px;
+            padding: 18px 6px 0;
+            border-top: 1px solid var(--border);
+            font-size: 0.88rem;
+            color: var(--muted);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px 18px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .footer a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 12px 10px 32px;
+            }
+
+            .policy-card {
+                padding: 20px 16px 26px;
+                border-radius: 16px;
+            }
+
+            .top-bar {
+                padding: 12px 14px;
+            }
+
+            h1 {
+                font-size: 1.42rem;
+            }
+
+            h2 {
+                font-size: 1.12rem;
+            }
+
+            .toc ol {
+                columns: 1;
+            }
+
+            th, td {
+                padding: 9px 10px;
+                font-size: 0.88rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="top-bar">
+            <a href="index.html" class="brand" data-nav="index.html">
+                <span class="brand-logo" aria-hidden="true">KM</span>
+                <span>KoshtMate</span>
+            </a>
+
+            <div class="nav-right">
+                <nav class="nav-links" aria-label="Main navigation">
+                    <a href="index.html" class="nav-link" data-nav="index.html" data-i18n-uk="Головна" data-i18n-en="Home">Головна</a>
+                    <a href="usermanual.html" class="nav-link" data-nav="usermanual.html" data-i18n-uk="Інструкція" data-i18n-en="User Manual">Інструкція</a>
+                    <a href="support.html" class="nav-link" data-nav="support.html" data-i18n-uk="Підтримка" data-i18n-en="Support">Підтримка</a>
+                    <a href="privacy.html" class="nav-link current" data-nav="privacy.html" data-i18n-uk="Конфіденційність" data-i18n-en="Privacy">Конфіденційність</a>
+                </nav>
+                <div class="lang-switch" role="group" aria-label="Language switcher / Перемикач мови">
+                    <button type="button" class="lang-btn active" id="btn-uk" data-lang="uk" aria-pressed="true">UA</button>
+                    <button type="button" class="lang-btn" id="btn-en" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="policy-card">
+
+        <!-- ==================== УКРАЇНСЬКА ВЕРСІЯ ==================== -->
+        <main id="lang-uk" class="lang-section active" lang="uk">
+            <h1>Політика конфіденційності KoshtMate</h1>
+            <div class="meta">
+                <span><strong>Дата набрання чинності:</strong> 1 грудня 2026 року</span>
+                <span><strong>Розробник:</strong> Андрій Гранкін (Andrii Hrankin)</span>
+                <span><strong>Ідентифікатор застосунку:</strong> <code>ua.andrii.koshtmate</code></span>
+            </div>
+
+            <p>Ця Політика конфіденційності описує, як мобільний застосунок <strong>KoshtMate</strong> (доступний для Android та iOS) зберігає, обробляє та захищає ваші дані. Ми прагнемо максимальної прозорості: кожен пункт нижче точно відповідає фактичній роботі вихідного коду застосунку.</p>
+
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <strong>Offline-First і локальне шифрування</strong>
+                    <span>Усі фінансові дані за замовчуванням зберігаються лише на вашому пристрої в базі SQLCipher (AES-256).</span>
+                </div>
+                <div class="summary-card">
+                    <strong>Жодних власних серверів</strong>
+                    <span>Розробник не має серверів, не збирає, не переглядає та не продає ваші фінансові записи.</span>
+                </div>
+                <div class="summary-card">
+                    <strong>Без реклами та трекінгу</strong>
+                    <span>У застосунку відсутні рекламні SDK, аналітичні трекери та автоматичні краш-репортери.</span>
+                </div>
+            </div>
+
+            <nav class="toc" aria-label="Зміст">
+                <div class="toc-title">Зміст</div>
+                <ol>
+                    <li><a href="#uk-local">Локальне зберігання (Offline-First)</a></li>
+                    <li><a href="#uk-network">Коли застосунок використовує Інтернет</a></li>
+                    <li><a href="#uk-cloud">Опційне резервне копіювання Google Drive</a></li>
+                    <li><a href="#uk-translate">Автопереклад назв категорій</a></li>
+                    <li><a href="#uk-device-data">Біометрія, сповіщення, налаштування та логи</a></li>
+                    <li><a href="#uk-retention">Строки зберігання та автоочищення</a></li>
+                    <li><a href="#uk-third-party">Реклама, аналітика та треті сторони</a></li>
+                    <li><a href="#uk-deletion">Видалення даних і профілю</a></li>
+                    <li><a href="#uk-permissions">Дозволи пристрою (Android та iOS)</a></li>
+                    <li><a href="#uk-children">Конфіденційність дітей</a></li>
+                    <li><a href="#uk-changes">Зміни до політики та контакти</a></li>
+                </ol>
+            </nav>
+
+            <h2 id="uk-local" class="first-heading">1. Локальне зберігання даних (Offline-First)</h2>
+            <p><strong>KoshtMate</strong> побудований за принципом <strong>Offline-First</strong>: увесь основний функціонал обліку особистих фінансів працює без підключення до Інтернету.</p>
+            <ul>
+                <li><strong>Зашифрована локальна база даних:</strong> ваші бюджетні періоди, транзакції (суми, дати, примітки), категорії, регулярні платежі, підсумкові звіти, а також дані локального профілю (якщо ви його створили: ім'я, адреса електронної пошти, дата створення профілю, статус синхронізації та дата останнього бекапу) зберігаються виключно на вашому пристрої у файлі бази даних SQLite, зашифрованому за допомогою <strong>SQLCipher (AES-256)</strong>.</li>
+                <li><strong>Зберігання ключа шифрування:</strong> 256-бітний випадковий ключ шифрування локальної бази даних генерується безпосередньо на пристрої та зберігається виключно в системному захищеному сховищі — <strong>Android Keystore</strong> або <strong>iOS Keychain</strong> (через API <code>SecureStorage</code>).</li>
+                <li><strong>Заборона системного автобекапу Android:</strong> у маніфесті Android явно вимкнено Google Auto Backup (<code>android:allowBackup="false"</code>, <code>android:fullBackupContent="false"</code>), щоб зашифрована база даних не копіювалася системою поза вашим контролем.</li>
+                <li><strong>Відсутність серверів розробника:</strong> розробник не має власної серверної інфраструктури і не отримує доступу до ваших фінансових даних.</li>
+            </ul>
+
+            <h2 id="uk-network">2. Коли застосунок звертається до Інтернету</h2>
+            <p>Хоча KoshtMate працює локально, застосунок має <strong>дві опційні функції</strong>, які здійснюють мережеві запити за наявності підключення до Інтернету:</p>
+            <ol>
+                <li><strong>Опційне хмарне резервне копіювання в Google Drive</strong> — виконується виключно за вашою явною ініціативою на екрані «Акаунт» (детальніше у розділі 3).</li>
+                <li><strong>Автоматичний переклад назв користувацьких категорій</strong> — виконується при створенні або перейменуванні категорії для підтримки багатомовності інтерфейсу (детальніше у розділі 4).</li>
+            </ol>
+            <p>Жодних інших мережевих з'єднань, фонової телеметрії або прихованої передачі даних у застосунку немає.</p>
+
+            <h2 id="uk-cloud">3. Опційне хмарне резервне копіювання (Google Drive)</h2>
+            <p>Ви можете добровільно створити локальний профіль (ім'я та email) і скористатися функцією резервного копіювання або відновлення бази даних через ваш особистий обліковий запис <strong>Google Drive</strong>. У поточній версії підтримується лише Google Drive (iCloud не використовується).</p>
+
+            <h3>3.1. Авторизація Google OAuth 2.0 та запитувані доступи (Scopes)</h3>
+            <p>Авторизація відбувається безпосередньо між вашим пристроєм і серверами Google за протоколом <strong>OAuth 2.0 з PKCE (S256) та перевіркою параметра <code>state</code></strong> — без участі серверів розробника. Застосунок запитує такі дозволи (scopes):</p>
+            <ul>
+                <li><code>openid</code> — для стандартної аутентифікації OpenID Connect.</li>
+                <li><code>email</code> — для отримання адреси електронної пошти вашого облікового запису Google (використовується локально, зокрема для автозаповнення email під час відновлення копії).</li>
+                <li><code>profile</code> — для отримання базового імені (<code>given_name</code>) профілю Google під час авторизації.</li>
+                <li><code>https://www.googleapis.com/auth/drive.appdata</code> — обмежений доступ <strong>виключно до прихованої ізольованої папки застосунку (<code>appDataFolder</code>)</strong> на вашому особистому Google Диску. KoshtMate <strong>не може</strong> переглядати, читати, змінювати або видаляти жодні інші файли чи папки у вашому Google Drive.</li>
+            </ul>
+            <p>Отримані токени авторизації Google (<code>access_token</code>, <code>refresh_token</code>) зберігаються локально лише у захищеному сховищі пристрою (<code>SecureStorage</code>: Android Keystore / iOS Keychain) і видаляються при виході з профілю.</p>
+
+            <h3>3.2. Що зберігається у хмарі та як шифрується бекап</h3>
+            <ul>
+                <li><strong>Вміст хмарної копії:</strong> єдиний зашифрований файл <code>KoshtMate_CloudBackup.enc</code>, що зберігається у прихованій папці <code>appDataFolder</code> вашого Google Drive. Розробник не має доступу до вашого Google Drive або цього файлу.</li>
+                <li><strong>Алгоритм шифрування:</strong> перед відправленням у Google Drive копія локальної бази даних шифрується безпосередньо на пристрої алгоритмом <strong>AES-256-GCM</strong> (автентифіковане шифрування з 16-байтною випадковою сіллю, 12-байтним випадковим nonce та 16-байтним тегом цілісності GCM). Ключ шифрування обчислюється через <strong>PBKDF2-HMAC-SHA256 (600 000 ітерацій)</strong> на основі нормалізованої адреси електронної пошти, вказаної вами у профілі застосунку (для зворотної сумісності підтримується також розшифрування раніших тестових копій формату v1 на базі AES-256-CBC).</li>
+                <li><strong>Безпека тимчасових файлів:</strong> тимчасова розшифрована копія, необхідна під час підготовки бекапу або імпорту, знищується з кешу пристрою одразу після обробки (до початку мережевої передачі), а буфери в оперативній пам'яті затираються.</li>
+            </ul>
+
+            <div class="callout">
+                <div class="callout-title">Google API Services User Data Policy — Вимоги Limited Use</div>
+                <p>Використання та передача застосунком <strong>KoshtMate</strong> будь-якої інформації, отриманої від Google API, відповідає <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, включно з вимогами обмеженого використання (<strong>Limited Use requirements</strong>). Дані Google використовуються виключно для надання користувачу функції резервного копіювання та відновлення власної бази даних у Google Drive і ніколи не передаються третім особам, не використовуються для реклами, профілювання чи навчання моделей штучного інтелекту.</p>
+            </div>
+
+            <h2 id="uk-translate">4. Автоматичний переклад назв користувацьких категорій</h2>
+            <p>KoshtMate підтримує кілька мов інтерфейсу (українську, англійську, російську). Щоб створені або перейменовані вами категорії коректно відображалися при зміні мови застосунку:</p>
+            <ul>
+                <li>За наявності підключення до Інтернету під час створення нової або зміни назви існуючої категорії <strong>лише сама текстова назва цієї категорії</strong> (наприклад, «Кава» або «Транспорт») може надсилатися на зовнішній сервіс <strong>Google Translate</strong> (<code>translate.googleapis.com</code>) для автоматичного перекладу.</li>
+                <li><strong>Жодні інші дані не передаються:</strong> фінансові суми, дати, примітки до транзакцій, баланси, дані профілю чи ідентифікатори пристрою ніколи не включаються в ці запити.</li>
+                <li>Якщо підключення до Інтернету відсутнє або під час редагування назва категорії не змінювалася, запит не виконується — застосунок працює повністю офлайн і зберігає введену назву без перекладу.</li>
+            </ul>
+
+            <h2 id="uk-device-data">5. Біометрія, локальні сповіщення, налаштування та журнал діагностики</h2>
+            <ul>
+                <li><strong>Біометричний вхід:</strong> функція захисту входу (Face ID, Touch ID, відбиток пальця, розпізнавання обличчя або системний PIN-код) реалізована виключно засобами операційної системи пристрою. KoshtMate отримує від ОС лише статус підтвердження (успіх або відмова) та <strong>не отримує, не обробляє і не зберігає жодних біометричних даних чи PIN-кодів</strong>.</li>
+                <li><strong>Локальні сповіщення та історія:</strong> вечірні нагадування (за замовчуванням о 21:00, якщо за поточний день ще не додано транзакцій) і повідомлення про автоматичне виконання регулярних платежів плануються <strong>виключно локально</strong> на пристрої без використання push-серверів. Історія сповіщень зберігається локально у файлі <code>notifications_history.json</code> лише за <strong>останні 7 днів</strong> і <strong>не містить фінансових сум</strong> (для регулярних платежів фіксується лише факт операції та назва категорії). Ви можете будь-коли очистити історію в центрі сповіщень або вимкнути нагадування в налаштуваннях.</li>
+                <li><strong>Локальні налаштування (Preferences):</strong> мова інтерфейсу, валюта, тема оформлення, стан перемикачів біометрії й нагадувань, а також факт і дата прийняття Політики конфіденційності зберігаються локально через стандартний механізм платформи (<code>SharedPreferences</code> на Android / <code>NSUserDefaults</code> на iOS).</li>
+                <li><strong>Локальний журнал діагностики (AppLogger):</strong> для діагностики технічних помилок застосунок веде локальний текстовий файл <code>koshtmate_logs.txt</code> на пристрої (обмежений ~512 КБ із автоматичним перезаписом при перевищенні ліміту). Журнал не містить ключів шифрування чи сум транзакцій і <strong>ніколи не надсилається автоматично</strong> — поділитися ним можна лише вручну за вашим рішенням через системне меню «Поділитися».</li>
+            </ul>
+
+            <h2 id="uk-retention">6. Строки зберігання та автоматичне очищення даних</h2>
+            <ul>
+                <li><strong>Активні дані та звіти:</strong> зберігаються локально на вашому пристрої, доки ви користуєтеся застосунком або не видалите їх.</li>
+                <li><strong>Автоматичне очищення архівних періодів:</strong> для підтримання швидкодії та мінімізації обсягу даних під час запуску застосунку бюджетні періоди (разом із пов'язаними транзакціями та звітами), дата завершення яких минула понад <strong>6 місяців</strong> тому, автоматично видаляються з локальної бази даних.</li>
+                <li><strong>Історія сповіщень:</strong> автоматично очищується через <strong>7 днів</strong>.</li>
+                <li><strong>Хмарна копія Google Drive:</strong> зберігається у вашому особистому <code>appDataFolder</code> доти, доки ви її не перезапишете новим бекапом або не видалите (див. розділ 8).</li>
+            </ul>
+
+            <h2 id="uk-third-party">7. Реклама, аналітика та передача даних третім особам</h2>
+            <p>Застосунок <strong>KoshtMate</strong>:</p>
+            <ul>
+                <li><strong>не містить</strong> реклами та рекламних мереж;</li>
+                <li><strong>не інтегрує</strong> сторонніх SDK аналітики, телеметрії, відстеження поведінки (tracking) чи автоматичного збору звітів про збої (crash reporting);</li>
+                <li><strong>не продає, не здає в оренду та не передає</strong> ваші фінансові чи персональні дані третім особам (за винятком описаних вище прямих запитів із вашого пристрою до Google API для опційного хмарного бекапу у ваш власний Google Drive та перекладу назв нових категорій через Google Translate).</li>
+            </ul>
+
+            <h2 id="uk-deletion">8. Як видалити ваші дані, профіль і хмарну копію</h2>
+            <p>Ви маєте повний контроль над своїми даними та можете видалити їх самостійно в будь-який момент:</p>
+
+            <h3>8.1. Видалення профілю та хмарної копії в застосунку KoshtMate</h3>
+            <ol>
+                <li>Відкрийте застосунок <strong>KoshtMate</strong> та перейдіть на екран <strong>«Акаунт»</strong> (іконка профілю у верхній панелі головного екрана).</li>
+                <li>Натисніть кнопку видалення / виходу з профілю та підтвердьте дію.</li>
+                <li>Застосунок автоматично видалить зашифрований файл резервної копії <code>KoshtMate_CloudBackup.enc</code> із вашого Google Drive (за наявності інтернету), знищить OAuth-токени в <code>SecureStorage</code> та видалить дані локального профілю (ім'я, email, дату створення й налаштування синхронізації) з локальної БД. <em>Примітка: ваші локальні фінансові транзакції на пристрої при цьому зберігаються.</em></li>
+            </ol>
+
+            <h3>8.2. Повне видалення всіх локальних даних із пристрою</h3>
+            <p>Щоб назавжди видалити локальну зашифровану базу даних (усі періоди, транзакції, категорії, звіти, профіль), ключ шифрування, налаштування, історію сповіщень та журнал діагностики:</p>
+            <ul>
+                <li><strong>Android:</strong> видаліть застосунок KoshtMate або перейдіть у <em>Налаштування пристрою → Додатки → KoshtMate → Пам'ять → Очистити дані</em>.</li>
+                <li><strong>iOS:</strong> видаліть застосунок KoshtMate з пристрою.</li>
+            </ul>
+
+            <h3>8.3. Видалення хмарної копії та відкликання доступу через Google (якщо застосунок уже видалено)</h3>
+            <ol>
+                <li>Перейдіть до налаштувань вашого облікового запису Google: <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a> (<em>Безпека → Зв'язки зі сторонніми додатками та сервісами</em>), знайдіть <strong>KoshtMate</strong> та натисніть <strong>«Видалити всі зв'язки» / «Відкликати доступ»</strong>.</li>
+                <li>Відкрийте веб-версію <strong>Google Drive</strong> → <em>Налаштування (⚙️) → Керування додатками</em> → знайдіть <strong>KoshtMate</strong> → <em>Параметри → Видалити приховані дані додатка</em>.</li>
+            </ol>
+            <p>Оскільки розробник не має серверів і не зберігає копій ваших даних, жодного окремого запиту розробнику для видалення даних подавати не потрібно. Якщо у вас виникнуть запитання щодо видалення, напишіть на <a href="mailto:KoshtMate@gmail.com">KoshtMate@gmail.com</a>.</p>
+
+            <h2 id="uk-permissions">9. Дозволи пристрою та системні API</h2>
+            <p>KoshtMate запитує лише дозволи, необхідні для роботи відповідних функцій:</p>
+
+            <h3>Android</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Дозвіл</th>
+                            <th>Призначення</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>INTERNET</code></td>
+                            <td>Використовується для авторизації Google OAuth 2.0, завантаження/відновлення/видалення зашифрованого бекапу в Google Drive за вашим запитом та автоперекладу назв нових категорій.</td>
+                        </tr>
+                        <tr>
+                            <td><code>ACCESS_NETWORK_STATE</code></td>
+                            <td>Перевірка наявності підключення до Інтернету перед виконанням опційних мережевих дій для стабільної роботи офлайн.</td>
+                        </tr>
+                        <tr>
+                            <td><code>USE_BIOMETRIC</code>, <code>USE_FINGERPRINT</code></td>
+                            <td>Опційне біометричне розблокування застосунку (відбиток пальця або розпізнавання обличчя) через системний інтерфейс Android.</td>
+                        </tr>
+                        <tr>
+                            <td><code>POST_NOTIFICATIONS</code></td>
+                            <td>Відображення локальних нагадувань про облік витрат (Android 13 та новіші версії).</td>
+                        </tr>
+                        <tr>
+                            <td><code>SCHEDULE_EXACT_ALARM</code></td>
+                            <td>Точне планування локального щоденного вечірнього нагадування о 21:00.</td>
+                        </tr>
+                        <tr>
+                            <td><code>RECEIVE_BOOT_COMPLETED</code></td>
+                            <td>Відновлення розкладу локальних нагадувань після перезавантаження пристрою.</td>
+                        </tr>
+                        <tr>
+                            <td><code>VIBRATE</code></td>
+                            <td>Вібрація під час локальних сповіщень та легкий тактильний відгук при натисканні кнопок вводу суми.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>iOS</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Дозвіл / API</th>
+                            <th>Призначення</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Face ID</strong> (<code>NSFaceIDUsageDescription</code>)</td>
+                            <td>Опційний біометричний захист входу в застосунок засобами iOS.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Локальні сповіщення</strong></td>
+                            <td>Запитуються системою лише для показу локального вечірнього нагадування (можна вимкнути в будь-який момент).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>URL-схема Google OAuth</strong></td>
+                            <td>Повернення в застосунок після завершення авторизації у браузері під час підключення Google Drive.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Декларовані системні API</strong> (<code>PrivacyInfo.xcprivacy</code>)</td>
+                            <td><code>UserDefaults</code> (збереження локальних налаштувань застосунку), а також стандартні файлові/системні API платформи .NET MAUI (<code>FileTimestamp</code>, <code>SystemBootTime</code>, <code>DiskSpace</code>) без відстеження користувача.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 id="uk-children">10. Конфіденційність дітей</h2>
+            <p>Застосунок <strong>KoshtMate</strong> призначений для обліку особистих фінансів і не орієнтований на дітей віком до 13 років (або відповідного мінімального віку цифрової згоди згідно із законодавством вашої країни). Розробник не збирає свідомо персональні дані дітей. Якщо вам стало відомо, що дитина скористалася хмарним резервним копіюванням без згоди батьків або опікунів, ви можете негайно видалити локальні та хмарні дані за інструкцією в розділі 8 або звернутися до розробника.</p>
+
+            <h2 id="uk-changes">11. Зміни до Політики конфіденційності та контакти</h2>
+            <p>Ми можемо періодично оновлювати цю Політику конфіденційності у разі змін функціональності застосунку або вимог законодавства й магазинів застосунків. Актуальна версія завжди публікується на цій сторінці із зазначенням оновленої дати набрання чинності.</p>
+            <div class="callout callout-success">
+                <div class="callout-title">Контактна інформація розробника</div>
+                <p><strong>Розробник:</strong> Андрій Гранкін (Andrii Hrankin)<br>
+                <strong>Електронна пошта для звернень щодо конфіденційності та підтримки:</strong> <a href="mailto:KoshtMate@gmail.com">KoshtMate@gmail.com</a></p>
+            </div>
+        </main>
+
+        <hr class="noscript-divider" aria-hidden="true">
+
+        <!-- ==================== ENGLISH VERSION ==================== -->
+        <main id="lang-en" class="lang-section" lang="en">
+            <h1>KoshtMate Privacy Policy</h1>
+            <div class="meta">
+                <span><strong>Effective Date:</strong> December 1, 2026</span>
+                <span><strong>Developer:</strong> Andrii Hrankin</span>
+                <span><strong>App ID:</strong> <code>ua.andrii.koshtmate</code></span>
+            </div>
+
+            <p>This Privacy Policy explains how the <strong>KoshtMate</strong> mobile application (available for Android and iOS) stores, processes, and protects your data. We are committed to complete transparency: every statement below accurately reflects the actual behavior of the application's source code.</p>
+
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <strong>Offline-First &amp; Local Encryption</strong>
+                    <span>All financial records are stored locally on your device by default in an encrypted SQLCipher (AES-256) database.</span>
+                </div>
+                <div class="summary-card">
+                    <strong>No Developer Servers</strong>
+                    <span>The developer does not operate backend servers and cannot collect, access, view, or sell your financial data.</span>
+                </div>
+                <div class="summary-card">
+                    <strong>No Ads or Tracking</strong>
+                    <span>The app contains no advertising SDKs, third-party analytics, tracking tools, or automated crash-reporting services.</span>
+                </div>
+            </div>
+
+            <nav class="toc" aria-label="Table of Contents">
+                <div class="toc-title">Table of Contents</div>
+                <ol>
+                    <li><a href="#en-local">Local Storage (Offline-First)</a></li>
+                    <li><a href="#en-network">When the App Uses the Internet</a></li>
+                    <li><a href="#en-cloud">Optional Google Drive Cloud Backup</a></li>
+                    <li><a href="#en-translate">Automatic Category Translation</a></li>
+                    <li><a href="#en-device-data">Biometrics, Notifications, Settings &amp; Logs</a></li>
+                    <li><a href="#en-retention">Data Retention &amp; Auto-Cleanup</a></li>
+                    <li><a href="#en-third-party">Ads, Analytics &amp; Third Parties</a></li>
+                    <li><a href="#en-deletion">Data &amp; Profile Deletion</a></li>
+                    <li><a href="#en-permissions">Device Permissions (Android &amp; iOS)</a></li>
+                    <li><a href="#en-children">Children's Privacy</a></li>
+                    <li><a href="#en-changes">Policy Changes &amp; Contact</a></li>
+                </ol>
+            </nav>
+
+            <h2 id="en-local" class="first-heading">1. Local Data Storage (Offline-First)</h2>
+            <p><strong>KoshtMate</strong> is built with an <strong>Offline-First</strong> architecture: all core personal finance features work fully without an internet connection.</p>
+            <ul>
+                <li><strong>Encrypted local database:</strong> Your budget periods, transactions (amounts, dates, notes), categories, recurring payments, summary reports, and local profile fields (if created: name, email address, profile creation date, sync toggle status, and last backup timestamp) are stored exclusively on your device in an SQLite database encrypted with <strong>SQLCipher (AES-256)</strong>.</li>
+                <li><strong>Encryption key storage:</strong> A cryptographically random 256-bit database encryption key is generated directly on your device and stored strictly in the operating system's secure hardware-backed storage — <strong>Android Keystore</strong> or <strong>iOS Keychain</strong> (via <code>SecureStorage</code>).</li>
+                <li><strong>Android Auto Backup disabled:</strong> Android cloud auto-backup is explicitly disabled in the app manifest (<code>android:allowBackup="false"</code>, <code>android:fullBackupContent="false"</code>) so the encrypted database file is not copied outside your control.</li>
+                <li><strong>No developer backend:</strong> The developer does not operate external servers and has no technical access to your financial database.</li>
+            </ul>
+
+            <h2 id="en-network">2. When the App Uses the Internet</h2>
+            <p>While KoshtMate operates locally by default, the app includes <strong>two optional features</strong> that connect to external services when an internet connection is available:</p>
+            <ol>
+                <li><strong>Optional Google Drive cloud backup</strong> — triggered only by your explicit action on the Account screen (see Section 3).</li>
+                <li><strong>Automatic translation of custom category names</strong> — triggered when you create or rename a category so it displays in multiple interface languages (see Section 4).</li>
+            </ol>
+            <p>The app performs no other network requests, background telemetry, or hidden data transmissions.</p>
+
+            <h2 id="en-cloud">3. Optional Cloud Backup (Google Drive)</h2>
+            <p>You may optionally create a local profile (name and email) and back up or restore your database using your personal <strong>Google Drive</strong> account. In the current version, only Google Drive is supported (iCloud is not used).</p>
+
+            <h3>3.1. Google OAuth 2.0 Authorization &amp; Requested Scopes</h3>
+            <p>Authentication takes place directly between your device and Google using <strong>OAuth 2.0 with PKCE (S256) and <code>state</code> validation</strong>, with no developer intermediary server. KoshtMate requests the following scopes:</p>
+            <ul>
+                <li><code>openid</code> — for standard OpenID Connect authentication.</li>
+                <li><code>email</code> — to read your Google account email address (used locally, e.g., when restoring a backup).</li>
+                <li><code>profile</code> — to read your basic Google profile first name (<code>given_name</code>) during authorization.</li>
+                <li><code>https://www.googleapis.com/auth/drive.appdata</code> — restricted access <strong>solely to the hidden, isolated application folder (<code>appDataFolder</code>)</strong> in your personal Google Drive. KoshtMate <strong>cannot</strong> view, read, modify, or delete any other files or folders in your Google Drive.</li>
+            </ul>
+            <p>Google OAuth tokens (<code>access_token</code>, <code>refresh_token</code>) are stored exclusively on your device inside <code>SecureStorage</code> (Android Keystore / iOS Keychain) and are removed when you delete your profile / sign out.</p>
+
+            <h3>3.2. What Is Stored in the Cloud &amp; How It Is Encrypted</h3>
+            <ul>
+                <li><strong>Cloud backup content:</strong> A single encrypted file named <code>KoshtMate_CloudBackup.enc</code> stored inside your personal Google Drive <code>appDataFolder</code>. The developer has no access to your Google Drive or this file.</li>
+                <li><strong>Encryption algorithm:</strong> Before upload, a snapshot of your database is encrypted locally on your device using <strong>AES-256-GCM</strong> (authenticated encryption with a random 16-byte salt, random 12-byte nonce, and 16-byte GCM authentication tag to verify integrity). The encryption key is derived via <strong>PBKDF2-HMAC-SHA256 (600,000 iterations)</strong> from the normalized email address saved in your app profile (legacy v1 test backups encrypted with AES-256-CBC remain supported for backward-compatible decryption).</li>
+                <li><strong>Temporary file hygiene:</strong> Any temporary plaintext snapshot created during backup preparation or restore validation is deleted from the device cache immediately after processing (prior to network upload), and in-memory plaintext/key buffers are zeroed out.</li>
+            </ul>
+
+            <div class="callout">
+                <div class="callout-title">Google API Services User Data Policy — Limited Use Disclosure</div>
+                <p><strong>KoshtMate's</strong> use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the <strong>Limited Use requirements</strong>. Data obtained via Google APIs is used solely to provide user-initiated backup and restore functionality in your personal Google Drive and is never shared with third parties, sold, used for advertising, or used to train AI/ML models.</p>
+            </div>
+
+            <h2 id="en-translate">4. Automatic Translation of Custom Category Names</h2>
+            <p>KoshtMate supports multiple interface languages (Ukrainian, English, and Russian). To keep your custom categories readable when switching app languages:</p>
+            <ul>
+                <li>When an internet connection is available and you create a new category or rename an existing one, <strong>only the category name text itself</strong> (e.g., "Coffee" or "Transport") may be sent to <strong>Google Translate</strong> (<code>translate.googleapis.com</code>) to generate translations.</li>
+                <li><strong>No other data is sent:</strong> Financial amounts, dates, transaction notes, account balances, profile information, or user/device identifiers are never included in these requests.</li>
+                <li>If you are offline or do not modify the category name when editing, no network request is made — the app works completely offline and saves the entered name as-is.</li>
+            </ul>
+
+            <h2 id="en-device-data">5. Biometrics, Local Notifications, Settings &amp; Diagnostic Logs</h2>
+            <ul>
+                <li><strong>Biometric unlock:</strong> Optional app lock (Face ID, Touch ID, fingerprint, face recognition, or system PIN) is handled entirely by your device's operating system. KoshtMate receives only a pass/fail confirmation and <strong>never accesses, processes, or stores biometric templates or PIN codes</strong>.</li>
+                <li><strong>Local notifications &amp; history:</strong> Daily evening reminders (defaulting to 21:00 if no transactions have been recorded that day) and recurring payment notices are scheduled <strong>strictly locally</strong> on your device without any push-notification servers. Notification history is stored locally in <code>notifications_history.json</code> for the <strong>last 7 days only</strong> and <strong>does not include financial amounts</strong> (for recurring payments, only the event notice and category name are stored). You can clear this history or disable reminders at any time.</li>
+                <li><strong>Local preferences:</strong> Interface language, selected currency, app theme, biometric and reminder toggles, and the timestamp of your Privacy Policy acceptance are stored locally using standard OS preferences (<code>SharedPreferences</code> on Android / <code>NSUserDefaults</code> on iOS).</li>
+                <li><strong>Local diagnostic log (AppLogger):</strong> Technical events and error diagnostics are written locally to <code>koshtmate_logs.txt</code> on your device (capped at ~512 KB with automatic rotation). Logs do not record encryption keys or transaction amounts and are <strong>never sent automatically</strong> — you can view, clear, or share the log file with the developer only manually via the system share sheet.</li>
+            </ul>
+
+            <h2 id="en-retention">6. Data Retention &amp; Automatic Cleanup</h2>
+            <ul>
+                <li><strong>Active data &amp; reports:</strong> Retained locally on your device for as long as you use the app or until you delete them.</li>
+                <li><strong>Automatic cleanup of older periods:</strong> To keep storage lightweight, on app startup KoshtMate automatically deletes closed budget periods (along with their associated transactions and reports) whose end date is older than <strong>6 months</strong>.</li>
+                <li><strong>Notification history:</strong> Automatically purged after <strong>7 days</strong>.</li>
+                <li><strong>Google Drive backup:</strong> Remains in your personal <code>appDataFolder</code> until you overwrite it with a newer backup or delete it (see Section 8).</li>
+            </ul>
+
+            <h2 id="en-third-party">7. Advertising, Analytics &amp; Third Parties</h2>
+            <p><strong>KoshtMate</strong>:</p>
+            <ul>
+                <li>contains <strong>no advertisements</strong> or ad networks;</li>
+                <li>includes <strong>no third-party analytics, tracking, or automated crash-reporting SDKs</strong>;</li>
+                <li><strong>does not sell, rent, or share</strong> your personal or financial data with third parties (aside from the direct device-to-Google requests described above for optional personal Google Drive backup and custom category name translation via Google Translate).</li>
+            </ul>
+
+            <h2 id="en-deletion">8. How to Delete Your Data, Profile &amp; Cloud Backup</h2>
+            <p>You have full control over your data and can permanently delete it at any time:</p>
+
+            <h3>8.1. Delete Your Profile &amp; Cloud Backup Inside KoshtMate</h3>
+            <ol>
+                <li>Open <strong>KoshtMate</strong> and navigate to the <strong>Account</strong> screen (profile icon in the top bar of the home screen).</li>
+                <li>Tap the profile deletion / sign-out button and confirm.</li>
+                <li>The app will delete the encrypted backup file <code>KoshtMate_CloudBackup.enc</code> from your Google Drive (when online), remove stored OAuth tokens from <code>SecureStorage</code>, and erase local profile settings (name, email, creation date, sync settings) from the local database. <em>Note: Your local financial transactions remain safely on your device unless you uninstall the app.</em></li>
+            </ol>
+
+            <h3>8.2. Permanently Delete All Local Data from Your Device</h3>
+            <p>To permanently erase the local encrypted database (all periods, transactions, categories, reports, and profile), encryption key, preferences, notification history, and local diagnostic logs:</p>
+            <ul>
+                <li><strong>Android:</strong> Uninstall KoshtMate, or go to <em>Device Settings → Apps → KoshtMate → Storage → Clear data</em>.</li>
+                <li><strong>iOS:</strong> Uninstall KoshtMate from your device.</li>
+            </ul>
+
+            <h3>8.3. Delete Cloud Data &amp; Revoke Google Access Outside the App (Even After Uninstalling)</h3>
+            <ol>
+                <li>Visit your Google Account permissions page: <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a> (<em>Security → Third-party apps &amp; services</em>), select <strong>KoshtMate</strong>, and choose <strong>Delete all connections / Revoke access</strong>.</li>
+                <li>Open <strong>Google Drive</strong> on the web → <em>Settings (⚙️) → Manage apps</em> → find <strong>KoshtMate</strong> → <em>Options → Delete hidden app data</em>.</li>
+            </ol>
+            <p>Because the developer operates no backend servers and holds no copies of your data, no separate server deletion request is necessary. If you need assistance, contact <a href="mailto:KoshtMate@gmail.com">KoshtMate@gmail.com</a>.</p>
+
+            <h2 id="en-permissions">9. Device Permissions &amp; System APIs</h2>
+            <p>KoshtMate requests only the permissions required to deliver its features:</p>
+
+            <h3>Android</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Permission</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>INTERNET</code></td>
+                            <td>Used for Google OAuth 2.0 sign-in, user-initiated encrypted backup/restore/deletion with Google Drive, and optional category name translation via Google Translate.</td>
+                        </tr>
+                        <tr>
+                            <td><code>ACCESS_NETWORK_STATE</code></td>
+                            <td>Checks whether internet connectivity is available before optional network actions to ensure reliable offline operation.</td>
+                        </tr>
+                        <tr>
+                            <td><code>USE_BIOMETRIC</code>, <code>USE_FINGERPRINT</code></td>
+                            <td>Optional biometric app unlock (fingerprint or face recognition) via the native Android prompt.</td>
+                        </tr>
+                        <tr>
+                            <td><code>POST_NOTIFICATIONS</code></td>
+                            <td>Displays local daily expense-tracking reminders (Android 13 and higher).</td>
+                        </tr>
+                        <tr>
+                            <td><code>SCHEDULE_EXACT_ALARM</code></td>
+                            <td>Accurately schedules the local daily evening reminder at 21:00.</td>
+                        </tr>
+                        <tr>
+                            <td><code>RECEIVE_BOOT_COMPLETED</code></td>
+                            <td>Restores the local reminder schedule after your device restarts.</td>
+                        </tr>
+                        <tr>
+                            <td><code>VIBRATE</code></td>
+                            <td>Provides vibration for local notifications and subtle haptic feedback on the amount keypad.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>iOS</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Permission / API</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Face ID</strong> (<code>NSFaceIDUsageDescription</code>)</td>
+                            <td>Optional biometric protection for accessing your financial data via native iOS authentication.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Local Notifications</strong></td>
+                            <td>Requested by iOS only to display local evening reminders (can be turned off at any time).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Google OAuth URL Scheme</strong></td>
+                            <td>Returns you to KoshtMate after completing browser-based Google OAuth 2.0 authorization for Google Drive backup.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Declared Required Reason APIs</strong> (<code>PrivacyInfo.xcprivacy</code>)</td>
+                            <td><code>UserDefaults</code> (saving local app preferences) and standard .NET MAUI / SQLite file and timing APIs (<code>FileTimestamp</code>, <code>SystemBootTime</code>, <code>DiskSpace</code>), strictly without user tracking.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 id="en-children">10. Children's Privacy</h2>
+            <p><strong>KoshtMate</strong> is a personal finance application and is not directed to children under the age of 13 (or the applicable minimum age of digital consent in your jurisdiction). The developer does not knowingly collect personal information from children. If you believe a child has used the optional cloud backup feature without parental consent, you may immediately delete all local and cloud data following Section 8 or contact the developer for guidance.</p>
+
+            <h2 id="en-changes">11. Changes to This Privacy Policy &amp; Contact</h2>
+            <p>We may update this Privacy Policy from time to time to reflect changes in app functionality, legal requirements, or app store guidelines. The latest version will always be published on this page with an updated effective date.</p>
+            <div class="callout callout-success">
+                <div class="callout-title">Developer Contact Information</div>
+                <p><strong>Developer:</strong> Andrii Hrankin<br>
+                <strong>Privacy &amp; Support Email:</strong> <a href="mailto:KoshtMate@gmail.com">KoshtMate@gmail.com</a></p>
+            </div>
+        </main>
+        </div>
+
+        <footer class="footer">
+            <span>© 2026 Andrii Hrankin — KoshtMate</span>
+            <div class="footer-links">
+                <a href="index.html" data-nav="index.html" data-i18n-uk="Головна" data-i18n-en="Home">Головна</a>
+                <a href="usermanual.html" data-nav="usermanual.html" data-i18n-uk="Інструкція" data-i18n-en="User Manual">Інструкція</a>
+                <a href="support.html" data-nav="support.html" data-i18n-uk="Підтримка" data-i18n-en="Support">Підтримка</a>
+                <a href="privacy.html" data-nav="privacy.html" data-i18n-uk="Політика конфіденційності" data-i18n-en="Privacy Policy">Політика конфіденційності</a>
+                <a href="mailto:KoshtMate@gmail.com">KoshtMate@gmail.com</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        (function () {
+            document.documentElement.classList.add("js-enabled");
+
+            var sections = {
+                uk: document.getElementById("lang-uk"),
+                en: document.getElementById("lang-en")
+            };
+            var buttons = {
+                uk: document.getElementById("btn-uk"),
+                en: document.getElementById("btn-en")
+            };
+
+            function setLanguage(lang) {
+                if (lang !== "uk" && lang !== "en") lang = "uk";
+
+                Object.keys(sections).forEach(function (key) {
+                    var isActive = key === lang;
+                    sections[key].classList.toggle("active", isActive);
+                    buttons[key].classList.toggle("active", isActive);
+                    buttons[key].setAttribute("aria-pressed", isActive ? "true" : "false");
+                });
+
+                document.querySelectorAll("[data-i18n-uk]").forEach(function (el) {
+                    el.textContent = lang === "en"
+                        ? el.getAttribute("data-i18n-en")
+                        : el.getAttribute("data-i18n-uk");
+                });
+
+                document.querySelectorAll("[data-nav]").forEach(function (link) {
+                    var base = link.getAttribute("data-nav");
+                    link.setAttribute("href", base + "?lang=" + lang);
+                });
+
+                document.documentElement.lang = lang;
+                document.title = lang === "en"
+                    ? "KoshtMate — Privacy Policy"
+                    : "KoshtMate — Політика конфіденційності";
+            }
+
+            buttons.uk.addEventListener("click", function () { setLanguage("uk"); });
+            buttons.en.addEventListener("click", function () { setLanguage("en"); });
+
+            var params = new URLSearchParams(window.location.search);
+            var urlLang = (params.get("lang") || "").toLowerCase();
+            if (urlLang === "en" || urlLang === "uk") {
+                setLanguage(urlLang);
+            } else {
+                var browserLang = (navigator.language || "uk").toLowerCase();
+                setLanguage(browserLang.startsWith("uk") || browserLang.startsWith("ru") ? "uk" : "en");
+            }
+        })();
+    </script>
+</body>
+</html>

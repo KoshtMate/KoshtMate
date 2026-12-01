@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Покрокова інструкція користувача KoshtMate зі скріншотами: перший вхід, бюджетні періоди, транзакції, статистика, категорії, акаунт, звіти та налаштування.">
+    <title>KoshtMate — Інструкція користувача / User Manual</title>
+    <style>
+        :root {
+            --bg: #f5f6f8;
+            --card: #ffffff;
+            --surface: #f0f4fa;
+            --surface-neutral: #f5f6f8;
+            --text: #1c1e21;
+            --muted: #525866;
+            --accent: #0d47a1;
+            --accent-hover: #09357a;
+            --accent-soft: #e3f2fd;
+            --accent-grad: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
+            --border: #e2e6ec;
+            --code-bg: #eef1f6;
+            --shadow: 0 8px 28px rgba(13, 71, 161, 0.07);
+            --shadow-sm: 0 3px 12px rgba(13, 71, 161, 0.05);
+            --shot-shadow: 0 10px 26px rgba(13, 71, 161, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #121212;
+                --card: #1e2026;
+                --surface: #1b2838;
+                --surface-neutral: #262932;
+                --text: #f3f4f6;
+                --muted: #a6adbb;
+                --accent: #64b5f6;
+                --accent-hover: #90caf9;
+                --accent-soft: #1e3a5f;
+                --accent-grad: linear-gradient(135deg, #1565c0 0%, #1e88e5 100%);
+                --border: #2f3340;
+                --code-bg: #2a2e39;
+                --shadow: 0 10px 32px rgba(0, 0, 0, 0.4);
+                --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+                --shot-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            margin: 0;
+            padding: 18px 14px 48px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 18px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 12px 18px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.08rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--accent-grad);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            box-shadow: 0 3px 10px rgba(13, 71, 161, 0.22);
+        }
+
+        .nav-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 14px;
+        }
+
+        .nav-links {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-link {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 7px 11px;
+            border-radius: 10px;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text);
+            background: var(--surface-neutral);
+        }
+
+        .nav-link.current {
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            background: var(--surface-neutral);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 3px;
+            gap: 3px;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .lang-btn:hover {
+            color: var(--text);
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .lang-btn.active {
+                color: #121212;
+            }
+        }
+
+        /* Intro & TOC */
+        .section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 1.85rem;
+            line-height: 1.22;
+            margin: 0 0 10px 0;
+            color: var(--text);
+        }
+
+        p {
+            margin: 0 0 12px 0;
+            color: var(--muted);
+        }
+
+        strong {
+            color: var(--text);
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: var(--accent-hover);
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+            font-size: 0.86em;
+            background: var(--code-bg);
+            color: var(--text);
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+
+        .toc {
+            background: var(--surface-neutral);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-top: 18px;
+        }
+
+        .toc-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .toc ol {
+            margin: 0;
+            padding-left: 20px;
+            columns: 2;
+            column-gap: 28px;
+            font-size: 0.94rem;
+        }
+
+        .toc li {
+            break-inside: avoid;
+            margin-bottom: 6px;
+        }
+
+        /* Manual step section */
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .step-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: var(--accent-grad);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        h2 {
+            font-size: 1.32rem;
+            line-height: 1.3;
+            margin: 0;
+            color: var(--text);
+        }
+
+        .step-list {
+            margin: 0 0 16px 0;
+            padding-left: 20px;
+            color: var(--muted);
+        }
+
+        .step-list li {
+            margin-bottom: 7px;
+        }
+
+        .tip-box {
+            background: var(--surface);
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin: 12px 0 18px;
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+
+        /* Screenshot gallery */
+        .shots-grid {
+            display: grid;
+            gap: 18px;
+            margin-top: 16px;
+            justify-items: center;
+        }
+
+        .shots-1 {
+            grid-template-columns: minmax(0, 320px);
+            justify-content: center;
+        }
+
+        .shots-2 {
+            grid-template-columns: repeat(2, minmax(0, 310px));
+            justify-content: center;
+        }
+
+        .shots-3 {
+            grid-template-columns: repeat(3, minmax(0, 280px));
+            justify-content: center;
+        }
+
+        .shot-card {
+            margin: 0;
+            width: 100%;
+            background: var(--surface-neutral);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .shot-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shot-shadow);
+            cursor: zoom-in;
+            transition: transform 0.16s ease;
+        }
+
+        .shot-card img:hover {
+            transform: scale(1.015);
+        }
+
+        .shot-card.tall img {
+            max-height: 620px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .shot-card figcaption {
+            font-size: 0.85rem;
+            color: var(--muted);
+            text-align: center;
+            line-height: 1.45;
+            padding: 0 4px;
+        }
+
+        .zoom-hint {
+            font-size: 0.84rem;
+            color: var(--muted);
+            margin: 12px 0 0 0;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.84);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+            cursor: zoom-out;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-inner {
+            max-width: 92vw;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 84vh;
+            border-radius: 14px;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+            object-fit: contain;
+        }
+
+        .lightbox-caption {
+            color: #f3f4f6;
+            font-size: 0.92rem;
+            text-align: center;
+            max-width: 680px;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 16px;
+            right: 18px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(30, 32, 38, 0.85);
+            color: #ffffff;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Language toggle */
+        .js-enabled .lang-section {
+            display: none;
+        }
+
+        .js-enabled .lang-section.active {
+            display: block;
+        }
+
+        .noscript-divider {
+            margin: 36px 0;
+            border: 0;
+            border-top: 2px dashed var(--border);
+        }
+
+        .js-enabled .noscript-divider {
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 10px;
+            padding: 18px 6px 0;
+            border-top: 1px solid var(--border);
+            font-size: 0.88rem;
+            color: var(--muted);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px 18px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .footer a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 820px) {
+            .shots-3 {
+                grid-template-columns: repeat(2, minmax(0, 300px));
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 12px 10px 32px;
+            }
+
+            .section {
+                padding: 20px 16px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.15rem;
+            }
+
+            .toc ol {
+                columns: 1;
+            }
+
+            .shots-2,
+            .shots-3 {
+                grid-template-columns: minmax(0, 320px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="top-bar">
+            <a href="index.html" class="brand" data-nav="index.html">
+                <span class="brand-logo" aria-hidden="true">KM</span>
+                <span>KoshtMate</span>
+            </a>
+
+            <div class="nav-right">
+                <nav class="nav-links" aria-label="Main navigation">
+                    <a href="index.html" class="nav-link" data-nav="index.html" data-i18n-uk="Головна" data-i18n-en="Home">Головна</a>
+                    <a href="usermanual.html" class="nav-link current" data-nav="usermanual.html" data-i18n-uk="Інструкція" data-i18n-en="User Manual">Інструкція</a>
+                    <a href="support.html" class="nav-link" data-nav="support.html" data-i18n-uk="Підтримка" data-i18n-en="Support">Підтримка</a>
+                    <a href="privacy.html" class="nav-link" data-nav="privacy.html" data-i18n-uk="Конфіденційність" data-i18n-en="Privacy">Конфіденційність</a>
+                </nav>
+                <div class="lang-switch" role="group" aria-label="Language switcher / Перемикач мови">
+                    <button type="button" class="lang-btn active" id="btn-uk" data-lang="uk" aria-pressed="true">UA</button>
+                    <button type="button" class="lang-btn" id="btn-en" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== УКРАЇНСЬКА ВЕРСІЯ ==================== -->
+        <main id="lang-uk" class="lang-section active" lang="uk">
+            <section class="section">
+                <div class="eyebrow">📖 Посібник користувача KoshtMate</div>
+                <h1>Інструкція з користування застосунком</h1>
+                <p>Цей покроковий посібник допоможе швидко налаштувати <strong>KoshtMate</strong> та ефективно використовувати всі його можливості — від створення першого бюджетного періоду до перегляду аналітики та резервного копіювання.</p>
+                <p class="zoom-hint">💡 <em>Порада: натисніть на будь-який скріншот, щоб відкрити його у збільшеному вигляді.</em></p>
+
+                <nav class="toc" aria-label="Зміст інструкції">
+                    <div class="toc-title">Зміст</div>
+                    <ol>
+                        <li><a href="#uk-step-1">Перший вхід</a></li>
+                        <li><a href="#uk-step-2">Додавання нового бюджетного періоду</a></li>
+                        <li><a href="#uk-step-3">Додавання транзакції</a></li>
+                        <li><a href="#uk-step-4">Перегляд, видалення та редагування транзакцій</a></li>
+                        <li><a href="#uk-step-5">Перегляд статистики витрат</a></li>
+                        <li><a href="#uk-step-6">Додавання та редагування категорій</a></li>
+                        <li><a href="#uk-step-7">Сторінка акаунту та хмарний бекап</a></li>
+                        <li><a href="#uk-step-8">Сторінка звітів</a></li>
+                        <li><a href="#uk-step-9">Вигляд детального звіту</a></li>
+                        <li><a href="#uk-step-10">Сторінка налаштувань</a></li>
+                    </ol>
+                </nav>
+            </section>
+
+            <!-- 1. Перший вхід -->
+            <section id="uk-step-1" class="section">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h2>Перший вхід</h2>
+                </div>
+                <p>Під час першого запуску KoshtMate автоматично створює зашифровану локальну базу даних на вашому пристрої та відкриває вікно <strong>Політики конфіденційності</strong>.</p>
+                <ul class="step-list">
+                    <li>Ознайомтеся з умовами локального зберігання даних, поставте позначку згоди та натисніть кнопку <strong>«Прийняти»</strong>.</li>
+                    <li>Після цього відкриється головний екран. У верхній панелі розташовані логотип (натискання оновлює дані), іконка профілю з жовтою крапкою (позначає, що локальний профіль ще не створено) та дзвіночок центру сповіщень.</li>
+                    <li>У нижній частині екрана знаходиться панель навігації (<strong>Головна</strong>, <strong>Категорії</strong>, <strong>Звіти</strong>, <strong>Опції</strong>) і синя кнопка <strong>«+»</strong> для швидкого додавання витрати чи доходу.</li>
+                </ul>
+                <div class="shots-grid shots-2">
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-00-09-431_ua.andrii.koshtmate.jpg" alt="Вікно Політики конфіденційності при першому запуску KoshtMate" loading="lazy">
+                        <figcaption>Ознайомлення та прийняття Політики конфіденційності при першому вході.</figcaption>
+                    </figure>
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-00-19-496_ua.andrii.koshtmate.jpg" alt="Початковий головний екран KoshtMate до створення бюджету" loading="lazy">
+                        <figcaption>Головний екран до встановлення бюджету з кнопкою створення першого періоду.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 2. Додавання нового бюджетного періоду -->
+            <section id="uk-step-2" class="section">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h2>Додавання нового бюджетного періоду</h2>
+                </div>
+                <p>У KoshtMate облік ведеться в межах <strong>бюджетних періодів</strong> — ви самі обираєте зручний інтервал (місяць, тиждень або від зарплати до зарплати).</p>
+                <ul class="step-list">
+                    <li>На головному екрані натисніть <strong>«Вказати початкову суму та період»</strong>.</li>
+                    <li>Задайте дати <strong>Початок</strong> і <strong>Кінець</strong> періоду (максимальна тривалість — до 90 днів).</li>
+                    <li>У блоці <strong>«Базовий бюджет»</strong> введіть стартову суму коштів (наприклад, <code>25 000 грн</code>). Якщо у вас уже був попередній закритий період, з'явиться опція перенести його залишок у новий бюджет.</li>
+                    <li>Натисніть <strong>«Створити період»</strong> — на головному екрані одразу з'явиться ваш активний <strong>Залишок</strong>, початкова сума, дати періоду та кнопка <strong>«Закрити поточний період»</strong> (на випадок, якщо захочете завершити період достроково).</li>
+                </ul>
+                <div class="shots-grid shots-2">
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-00-42-349_ua.andrii.koshtmate.jpg" alt="Екран створення нового бюджетного періоду" loading="lazy">
+                        <figcaption>Вибір тривалості періоду та введення базової суми бюджету.</figcaption>
+                    </figure>
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-00-53-736_ua.andrii.koshtmate.jpg" alt="Головний екран після створення бюджетного періоду" loading="lazy">
+                        <figcaption>Активований бюджетний період із початковим залишком на головному екрані.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 3. Додавання транзакції -->
+            <section id="uk-step-3" class="section">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h2>Додавання транзакції</h2>
+                </div>
+                <p>Щоб записати нову витрату або додатковий дохід, натисніть велику синю кнопку <strong>«+»</strong> у правому нижньому куті головного екрана.</p>
+                <ul class="step-list">
+                    <li>Оберіть тип операції вгорі форми: <strong>Витрата</strong> або <strong>Дохід</strong>.</li>
+                    <li>Введіть суму на зручній цифровій клавіатурі (підтримуються копійки через крапку, наприклад <code>357.5 грн</code>).</li>
+                    <li>Оберіть категорію — список категорій можна гортати горизонтально (по 6 категорій на сторінці).</li>
+                    <li>За потреби скоригуйте <strong>Дату та час</strong>, додайте текстову <strong>Примітку</strong> або поставте позначку <strong>«Регулярна»</strong> і виберіть день місяця (1–31) для автоматичного щомісячного повторення.</li>
+                    <li>Натисніть <strong>«Зберегти»</strong>. Головний екран миттєво перерахує залишок, оновить кольорову шкалу статистики витрат із легендою категорій та відобразить останні операції.</li>
+                </ul>
+                <div class="shots-grid shots-2">
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-01-22-234_ua.andrii.koshtmate.jpg" alt="Екран додавання нової витрати з Numpad та категоріями" loading="lazy">
+                        <figcaption>Форма створення транзакції: перемикач типу, Numpad, карусель категорій та дата.</figcaption>
+                    </figure>
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-06-21-740_ua.andrii.koshtmate.jpg" alt="Головний екран із кольоровою шкалою витрат та останніми транзакціями" loading="lazy">
+                        <figcaption>Оновлений баланс, кольорова шкала витрат за категоріями та список останніх операцій.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 4. Перегляд, видалення та редагування транзакцій -->
+            <section id="uk-step-4" class="section">
+                <div class="step-header">
+                    <span class="step-num">4</span>
+                    <h2>Перегляд, видалення та редагування транзакцій</h2>
+                </div>
+                <p>На головному екрані відображаються 3 найновіші записи. Щоб відкрити повну історію за період (або список регулярних шаблонів на вкладці «Регулярні»), натисніть <strong>«Переглянути всі ➔»</strong> під списком.</p>
+                <ul class="step-list">
+                    <li>На екрані <strong>«Усі транзакції»</strong> видно кожну операцію з іконкою категорії, приміткою, датою/часом і сумою.</li>
+                    <li><strong>Видалення:</strong> проведіть пальцем по картці транзакції <strong>ліворуч</strong> — з'явиться червона кнопка з кошиком. Натисніть її та підтвердьте видалення.</li>
+                    <li><strong>Редагування:</strong> проведіть пальцем по картці транзакції <strong>праворуч</strong> — відкриється синя кнопка з олівцем для зміни суми, категорії, дати чи примітки.</li>
+                </ul>
+                <div class="shots-grid shots-3">
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-06-31-181_ua.andrii.koshtmate.jpg" alt="Повний список транзакцій періоду" loading="lazy">
+                        <figcaption>Повний список транзакцій поточного періоду.</figcaption>
+                    </figure>
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-06-39-191_ua.andrii.koshtmate.jpg" alt="Свайп ліворуч для видалення транзакції" loading="lazy">
+                        <figcaption>Свайп ліворуч відкриває кнопку видалення транзакції.</figcaption>
+                    </figure>
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-06-43-605_ua.andrii.koshtmate.jpg" alt="Свайп праворуч для редагування транзакції" loading="lazy">
+                        <figcaption>Свайп праворуч відкриває кнопку редагування транзакції.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 5. Перегляд статистики витрат -->
+            <section id="uk-step-5" class="section">
+                <div class="step-header">
+                    <span class="step-num">5</span>
+                    <h2>Перегляд статистики витрат</h2>
+                </div>
+                <p>Натисніть на блок <strong>«Статистика витрат → Детальніше»</strong> на головному екрані (або кнопку «Переглянути в таблиці» у звіті), щоб відкрити згруповану деталізацію всіх витрат.</p>
+                <ul class="step-list">
+                    <li>Категорії автоматично відсортовані від найбільших витрат до найменших із відображенням загальної суми по кожній категорії.</li>
+                    <li>Натисніть на будь-яку категорію, щоб розгорнути список усіх її транзакцій (примітка, дата, час і сума).</li>
+                    <li>Іконка олівця праворуч біля кожної транзакції дозволяє одразу перейти до її редагування.</li>
+                </ul>
+                <div class="shots-grid shots-1">
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-08-32-577_ua.andrii.koshtmate.jpg" alt="Екран статистики витрат із розгорнутою категорією Продукти" loading="lazy">
+                        <figcaption>Згруповані витрати за категоріями з розгорнутим списком операцій у категорії «Продукти».</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 6. Додавання та редагування категорій -->
+            <section id="uk-step-6" class="section">
+                <div class="step-header">
+                    <span class="step-num">6</span>
+                    <h2>Додавання та редагування категорій</h2>
+                </div>
+                <p>Перейдіть на вкладку <strong>«Категорії»</strong> у нижньому меню, щоб керувати довідником категорій витрат і надходжень.</p>
+                <ul class="step-list">
+                    <li>Перемикайтеся між вкладками <strong>«Витрати»</strong> та <strong>«Надходження»</strong>.</li>
+                    <li><strong>Приховування:</strong> вимкніть синій тумблер навпроти категорії (наприклад, <em>Таксі</em>), щоб прибрати її зі списку вибору під час додавання транзакцій, але зберегти історію у звітах.</li>
+                    <li><strong>Видалення:</strong> натисніть червону кнопку кошика ліворуч (видалення безпечне й не пошкоджує попередні фінансові записи).</li>
+                    <li><strong>Створення та редагування:</strong> натисніть <strong>«+»</strong> у правому верхньому куті або клікніть по наявній категорії. Оберіть іконку (натиснувши на круглий значок), введіть назву, вкажіть тип (<em>Витрата / Дохід</em>), оберіть колір із палітри та натисніть <strong>«Зберегти»</strong>.</li>
+                </ul>
+                <div class="tip-box">
+                    <strong>Підказка:</strong> за наявності Інтернету назва нової або перейменованої категорії автоматично перекладається, щоб коректно відображатися під час перемикання мови інтерфейсу.
+                </div>
+                <div class="shots-grid shots-2">
+                    <figure class="shot-card">
+                        <img src="screenshots/IMG_20261201_110656.jpg" alt="Екран керування категоріями витрат і надходжень" loading="lazy">
+                        <figcaption>Список категорій із кнопками видалення, перемикачами видимості та переходом до редагування.</figcaption>
+                    </figure>
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-07-28-102_ua.andrii.koshtmate.jpg" alt="Екран створення нової категорії з вибором іконки та кольору" loading="lazy">
+                        <figcaption>Конструктор категорії: вибір іконки, назви, типу, кольорової палітри та видимості.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 7. Сторінка акаунту -->
+            <section id="uk-step-7" class="section">
+                <div class="step-header">
+                    <span class="step-num">7</span>
+                    <h2>Сторінка акаунту та хмарне резервне копіювання</h2>
+                </div>
+                <p>Натисніть на іконку користувача у верхній частині головного екрана, щоб відкрити сторінку <strong>«Акаунт та хмара»</strong>. Створення профілю є <strong>цілком добровільним</strong> — без нього застосунок повноцінно працює локально.</p>
+                <ul class="step-list">
+                    <li>Введіть своє <strong>ім'я</strong> та <strong>електронну пошту</strong> і натисніть <strong>«Зберегти профіль»</strong> (індикатор на іконці профілю на головному екрані змінить колір із жовтого на зелений).</li>
+                    <li>Після створення профілю ви зможете увімкнути хмарне резервне копіювання у приховану папку <code>appDataFolder</code> вашого особистого <strong>Google Drive</strong> (файл попередньо шифрується на пристрої алгоритмом AES-256-GCM).</li>
+                    <li>Якщо ви перейшли на новий смартфон, введіть на цьому екрані ту саму адресу електронної пошти, що використовувалась під час створення бекапу, та натисніть <strong>«Відновити дані з хмари»</strong>.</li>
+                    <li>У будь-який момент на сторінці активного профілю можна відредагувати ім'я або повністю видалити профіль разом із хмарною резервною копією.</li>
+                </ul>
+                <div class="shots-grid shots-1">
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-08-48-798_ua.andrii.koshtmate.jpg" alt="Сторінка Акаунт та хмара в KoshtMate" loading="lazy">
+                        <figcaption>Екран створення локального профілю та швидкого відновлення резервної копії з хмари.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 8. Сторінка звітів -->
+            <section id="uk-step-8" class="section">
+                <div class="step-header">
+                    <span class="step-num">8</span>
+                    <h2>Сторінка звітів</h2>
+                </div>
+                <p>Усі завершені бюджетні періоди (закриті автоматично після закінчення терміну або достроково вручну) зберігаються на вкладці <strong>«Звіти»</strong> нижнього меню.</p>
+                <ul class="step-list">
+                    <li>Кожна картка показує діапазон дат періоду та його початковий бюджет.</li>
+                    <li>Натисніть на картку, щоб відкрити повний підсумковий звіт за обраний період.</li>
+                    <li>Свайп по картці звіту <strong>ліворуч</strong> дозволяє видалити звіт разом із транзакціями цього періоду.</li>
+                </ul>
+                <div class="tip-box">
+                    <strong>Зверніть увагу:</strong> для збереження швидкодії архівні періоди, завершені понад 6 місяців тому, автоматично очищуються при запуску застосунку.
+                </div>
+                <div class="shots-grid shots-1">
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-13-14-461_ua.andrii.koshtmate.jpg" alt="Сторінка списку закритих звітів у KoshtMate" loading="lazy">
+                        <figcaption>Архів закритих бюджетних періодів на вкладці «Звіти».</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 9. Вигляд звіту -->
+            <section id="uk-step-9" class="section">
+                <div class="step-header">
+                    <span class="step-num">9</span>
+                    <h2>Вигляд детального звіту</h2>
+                </div>
+                <p>Детальний звіт наочно підсумовує фінансову картину закритого періоду на одному екрані:</p>
+                <ul class="step-list">
+                    <li><strong>Зведення балансу:</strong> <em>Початковий баланс</em> (з урахуванням перенесеного залишку й додаткових доходів), загальна сума <em>Витрачено</em>, фінальний <em>Залишок</em> і прогрес-бар освоєння бюджету.</li>
+                    <li><strong>Кільцева діаграма та розбивка за категоріями:</strong> візуальне співвідношення витрат із точними сумами й відсотками по кожній категорії та кнопка <strong>«Переглянути в таблиці»</strong> для переходу до списку транзакцій цього періоду.</li>
+                    <li><strong>ТОП-статистика:</strong> <em>Максимальна разова транзакція</em> (із приміткою та датою), <em>Найчастіша категорія</em> (із кількістю операцій) та <em>Середня витрата за день</em>.</li>
+                </ul>
+                <div class="shots-grid shots-1">
+                    <figure class="shot-card tall">
+                        <img src="screenshots/IMG_20261201_111259.jpg" alt="Детальний звіт за період із кільцевою діаграмою та ТОП-статистикою" loading="lazy">
+                        <figcaption>Повний вигляд звіту за період (натисніть на зображення, щоб роздивитися деталі).</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 10. Сторінка налаштувань -->
+            <section id="uk-step-10" class="section">
+                <div class="step-header">
+                    <span class="step-num">10</span>
+                    <h2>Сторінка налаштувань</h2>
+                </div>
+                <p>Відкрийте вкладку <strong>«Опції»</strong> у нижньому меню, щоб адаптувати KoshtMate під себе:</p>
+                <ul class="step-list">
+                    <li><strong>Мова застосунку:</strong> миттєве перемикання між українською (<em>Укр.</em>), російською (<em>Рус.</em>) та англійською (<em>Англ.</em>) без перезапуску.</li>
+                    <li><strong>Основна валюта:</strong> вибір символу валюти — Гривня (<code>₴</code>), Долар (<code>$</code>) або Євро (<code>€</code>).</li>
+                    <li><strong>Тема оформлення:</strong> <em>Світла</em>, <em>Темна</em> або <em>Системна</em> (підлаштовується під тему смартфона).</li>
+                    <li><strong>Безпека — Біометричний вхід:</strong> захистіть відкриття застосунку за допомогою Face ID, відбитка пальця або системного PIN-коду.</li>
+                    <li><strong>Сповіщення — Вечірнє нагадування:</strong> локальне нагадування о 21:00, яке спрацьовує лише тоді, коли за день ще не додано жодного запису.</li>
+                    <li><strong>Інформація:</strong> перегляд версії застосунку (<em>Про застосунок</em>) та тексту <em>Політики конфіденційності</em> з датою її прийняття.</li>
+                </ul>
+                <div class="shots-grid shots-1">
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-07-46-437_ua.andrii.koshtmate.jpg" alt="Сторінка налаштувань KoshtMate" loading="lazy">
+                        <figcaption>Налаштування мови, валюти, теми, біометричного входу, нагадувань та інформації про застосунок.</figcaption>
+                    </figure>
+                </div>
+            </section>
+        </main>
+
+        <hr class="noscript-divider" aria-hidden="true">
+
+        <!-- ==================== ENGLISH VERSION ==================== -->
+        <main id="lang-en" class="lang-section" lang="en">
+            <section class="section">
+                <div class="eyebrow">📖 KoshtMate User Manual</div>
+                <h1>Step-by-Step User Guide</h1>
+                <p>This illustrated guide walks you through everything in <strong>KoshtMate</strong> — from your first launch and creating a budget period to tracking expenses, viewing reports, and configuring backups.</p>
+                <p class="zoom-hint">💡 <em>Tip: Click or tap any screenshot to view it full-size.</em></p>
+
+                <nav class="toc" aria-label="Table of Contents">
+                    <div class="toc-title">Table of Contents</div>
+                    <ol>
+                        <li><a href="#en-step-1">First Launch</a></li>
+                        <li><a href="#en-step-2">Adding a New Budget Period</a></li>
+                        <li><a href="#en-step-3">Adding a Transaction</a></li>
+                        <li><a href="#en-step-4">Viewing, Deleting &amp; Editing Transactions</a></li>
+                        <li><a href="#en-step-5">Viewing Expense Statistics</a></li>
+                        <li><a href="#en-step-6">Adding &amp; Editing Categories</a></li>
+                        <li><a href="#en-step-7">Account &amp; Cloud Backup</a></li>
+                        <li><a href="#en-step-8">Reports List</a></li>
+                        <li><a href="#en-step-9">Detailed Period Report</a></li>
+                        <li><a href="#en-step-10">Settings Page</a></li>
+                    </ol>
+                </nav>
+            </section>
+
+            <!-- 1. First Launch -->
+            <section id="en-step-1" class="section">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <h2>First Launch</h2>
+                </div>
+                <p>On the very first launch, KoshtMate initializes an encrypted local database on your device and displays the <strong>Privacy Policy</strong> dialog.</p>
+                <ul class="step-list">
+                    <li>Review how your data is stored locally, check the agreement box, and tap <strong>Accept</strong>.</li>
+                    <li>You will land on the Home dashboard. The top bar contains the app logo (tap to refresh), the profile icon with a yellow dot (indicating no local profile has been set up yet), and the notification bell.</li>
+                    <li>The bottom navigation bar provides quick access to <strong>Home</strong>, <strong>Categories</strong>, <strong>Reports</strong>, and <strong>Settings</strong>, alongside the blue <strong>"+"</strong> button for adding transactions.</li>
+                </ul>
+                <div class="shots-grid shots-2">
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-00-09-431_ua.andrii.koshtmate.jpg" alt="Privacy Policy dialog on first launch in KoshtMate" loading="lazy">
+                        <figcaption>Reviewing and accepting the Privacy Policy on first launch.</figcaption>
+                    </figure>
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-00-19-496_ua.andrii.koshtmate.jpg" alt="Initial empty dashboard before setting a budget" loading="lazy">
+                        <figcaption>Initial dashboard ready for setting your first budget period.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 2. Adding a New Budget Period -->
+            <section id="en-step-2" class="section">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <h2>Adding a New Budget Period</h2>
+                </div>
+                <p>KoshtMate organizes your finances into flexible <strong>budget periods</strong> so you can match your own pay cycle (monthly, bi-weekly, or any custom dates).</p>
+                <ul class="step-list">
+                    <li>Tap <strong>Set initial amount and period</strong> on the Home screen.</li>
+                    <li>Choose the <strong>Start</strong> and <strong>End</strong> dates (up to 90 days per period).</li>
+                    <li>Enter your starting <strong>Base Budget</strong> amount. If you have a previously closed period, you can also toggle carrying over its remaining balance.</li>
+                    <li>Tap <strong>Create Period</strong>. The Home screen immediately shows your <strong>Remaining Balance</strong>, initial amount, period date range, and a <strong>Close Current Period</strong> option for closing early.</li>
+                </ul>
+                <div class="shots-grid shots-2">
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-00-42-349_ua.andrii.koshtmate.jpg" alt="New budget period screen with dates and base budget" loading="lazy">
+                        <figcaption>Selecting period dates and entering your starting budget amount.</figcaption>
+                    </figure>
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-00-53-736_ua.andrii.koshtmate.jpg" alt="Active budget period displayed on the home dashboard" loading="lazy">
+                        <figcaption>Active budget period displaying the starting balance on the dashboard.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 3. Adding a Transaction -->
+            <section id="en-step-3" class="section">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <h2>Adding a Transaction</h2>
+                </div>
+                <p>Tap the blue <strong>"+"</strong> button in the bottom-right corner of the Home screen to record a new expense or additional income.</p>
+                <ul class="step-list">
+                    <li>Select <strong>Expense</strong> or <strong>Income</strong> at the top of the screen.</li>
+                    <li>Enter the amount using the built-in <strong>Numpad</strong> (decimals supported, e.g., <code>357.5</code>).</li>
+                    <li>Pick a category by tapping it — swipe horizontally across category pages (6 categories per page).</li>
+                    <li>Optionally adjust the <strong>Date &amp; Time</strong>, add a short <strong>Note</strong>, or enable <strong>Recurring</strong> and choose a day of the month (1–31) for automatic monthly entries.</li>
+                    <li>Tap <strong>Save</strong>. The dashboard immediately recalculates your balance, updates the color-coded spending bar with category legend, and lists your most recent entries.</li>
+                </ul>
+                <div class="shots-grid shots-2">
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-01-22-234_ua.andrii.koshtmate.jpg" alt="Add transaction screen with numpad and category carousel" loading="lazy">
+                        <figcaption>Transaction entry form with type toggle, custom numpad, category pages, and date picker.</figcaption>
+                    </figure>
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-06-21-740_ua.andrii.koshtmate.jpg" alt="Updated home screen with category progress bar and recent transactions" loading="lazy">
+                        <figcaption>Updated balance, multi-color spending progress bar, legend, and recent transactions.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 4. Viewing, Deleting & Editing Transactions -->
+            <section id="en-step-4" class="section">
+                <div class="step-header">
+                    <span class="step-num">4</span>
+                    <h2>Viewing, Deleting &amp; Editing Transactions</h2>
+                </div>
+                <p>The Home screen previews the 3 most recent entries. Tap <strong>View All ➔</strong> below the list to inspect every transaction in the current period (or all recurring templates under the Recurring tab).</p>
+                <ul class="step-list">
+                    <li>The <strong>All Transactions</strong> screen lists every record with its category icon, note, timestamp, and amount.</li>
+                    <li><strong>Delete:</strong> swipe a transaction card <strong>left</strong> to reveal the red trash button, then tap it and confirm.</li>
+                    <li><strong>Edit:</strong> swipe a transaction card <strong>right</strong> to reveal the blue pencil button and update its amount, category, date, or note.</li>
+                </ul>
+                <div class="shots-grid shots-3">
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-06-31-181_ua.andrii.koshtmate.jpg" alt="All transactions screen" loading="lazy">
+                        <figcaption>Complete list of transactions for the active period.</figcaption>
+                    </figure>
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-06-39-191_ua.andrii.koshtmate.jpg" alt="Swipe left to delete transaction" loading="lazy">
+                        <figcaption>Swipe left to reveal the delete action.</figcaption>
+                    </figure>
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-06-43-605_ua.andrii.koshtmate.jpg" alt="Swipe right to edit transaction" loading="lazy">
+                        <figcaption>Swipe right to reveal the edit action.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 5. Viewing Expense Statistics -->
+            <section id="en-step-5" class="section">
+                <div class="step-header">
+                    <span class="step-num">5</span>
+                    <h2>Viewing Expense Statistics</h2>
+                </div>
+                <p>Tap the <strong>Expense Statistics → Details</strong> section on the Home screen (or <em>View in Table</em> from any closed report) to analyze spending grouped by category.</p>
+                <ul class="step-list">
+                    <li>Categories are automatically ranked from highest to lowest total spending.</li>
+                    <li>Tap any category card to expand or collapse all transactions belonging to it.</li>
+                    <li>Tap the pencil icon next to an individual entry to edit it directly.</li>
+                </ul>
+                <div class="shots-grid shots-1">
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-08-32-577_ua.andrii.koshtmate.jpg" alt="Expense statistics grouped by category with expanded items" loading="lazy">
+                        <figcaption>Expenses grouped by category with an expanded transaction list and quick edit icons.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 6. Adding & Editing Categories -->
+            <section id="en-step-6" class="section">
+                <div class="step-header">
+                    <span class="step-num">6</span>
+                    <h2>Adding &amp; Editing Categories</h2>
+                </div>
+                <p>Open the <strong>Categories</strong> tab in the bottom navigation bar to customize your expense and income categories.</p>
+                <ul class="step-list">
+                    <li>Switch between the <strong>Expenses</strong> and <strong>Income</strong> tabs at the top.</li>
+                    <li><strong>Hide a category:</strong> toggle the switch off to hide a category from the transaction entry picker while preserving historical reports.</li>
+                    <li><strong>Delete:</strong> tap the red trash button on the left (uses safe soft-deletion so past transactions stay intact).</li>
+                    <li><strong>Add or edit:</strong> tap <strong>"+"</strong> in the top-right corner or tap an existing category row. Tap the circular badge to pick an icon, enter a name, select <em>Expense / Income</em>, choose a color from the 12-color palette, and tap <strong>Save</strong>.</li>
+                </ul>
+                <div class="tip-box">
+                    <strong>Tip:</strong> When online, custom category names are automatically translated so they stay readable if you switch app languages.
+                </div>
+                <div class="shots-grid shots-2">
+                    <figure class="shot-card">
+                        <img src="screenshots/IMG_20261201_110656.jpg" alt="Categories management list screen" loading="lazy">
+                        <figcaption>Category list with delete buttons, visibility toggles, and edit navigation.</figcaption>
+                    </figure>
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-07-28-102_ua.andrii.koshtmate.jpg" alt="Create or edit category screen" loading="lazy">
+                        <figcaption>Category editor: icon picker, name, type switch, color palette, and visibility toggle.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 7. Account & Cloud Backup -->
+            <section id="en-step-7" class="section">
+                <div class="step-header">
+                    <span class="step-num">7</span>
+                    <h2>Account &amp; Cloud Backup</h2>
+                </div>
+                <p>Tap the profile icon at the top of the Home screen to open <strong>Account &amp; Cloud</strong>. Creating a profile is <strong>completely optional</strong> — KoshtMate works fully offline without it.</p>
+                <ul class="step-list">
+                    <li>Enter your <strong>name</strong> and <strong>email address</strong>, then tap <strong>Save Profile</strong> (the status dot on the home profile icon changes from yellow to green).</li>
+                    <li>Once saved, you can enable optional cloud backup to your personal Google Drive hidden <code>appDataFolder</code> (encrypted locally with AES-256-GCM before upload).</li>
+                    <li>Moving to a new phone? Enter the same email address used when creating the backup and tap <strong>Restore Data from Cloud</strong>.</li>
+                    <li>From the active profile screen, you can also edit your display name or permanently delete your profile and cloud backup at any time.</li>
+                </ul>
+                <div class="shots-grid shots-1">
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-08-48-798_ua.andrii.koshtmate.jpg" alt="Account and cloud backup screen" loading="lazy">
+                        <figcaption>Local profile setup and one-tap cloud restore screen.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 8. Reports List -->
+            <section id="en-step-8" class="section">
+                <div class="step-header">
+                    <span class="step-num">8</span>
+                    <h2>Reports List</h2>
+                </div>
+                <p>All closed budget periods (whether closed automatically at the end date or closed manually ahead of schedule) are archived under the <strong>Reports</strong> tab.</p>
+                <ul class="step-list">
+                    <li>Each card displays the period's date range and initial budget.</li>
+                    <li>Tap any card to open the full summary report for that period.</li>
+                    <li>Swipe a report card <strong>left</strong> to permanently delete the period and its associated transactions.</li>
+                </ul>
+                <div class="tip-box">
+                    <strong>Note:</strong> To keep local storage fast, closed periods older than 6 months are automatically removed on app startup.
+                </div>
+                <div class="shots-grid shots-1">
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-13-14-461_ua.andrii.koshtmate.jpg" alt="Reports archive list screen" loading="lazy">
+                        <figcaption>Archive of closed budget periods under the Reports tab.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 9. Detailed Period Report -->
+            <section id="en-step-9" class="section">
+                <div class="step-header">
+                    <span class="step-num">9</span>
+                    <h2>Detailed Period Report</h2>
+                </div>
+                <p>The period report gives you a complete financial summary at a glance:</p>
+                <ul class="step-list">
+                    <li><strong>Balance Overview:</strong> <em>Initial Balance</em> (including carry-over and extra income), total <em>Spent</em>, final <em>Remaining</em> balance, and a budget usage progress bar.</li>
+                    <li><strong>Donut Chart &amp; Category Breakdown:</strong> visual share of each category with exact amounts and percentages, plus a <strong>View in Table</strong> button to inspect all underlying transactions.</li>
+                    <li><strong>Top Statistics:</strong> <em>Largest Single Transaction</em> (with note and date), <em>Most Frequent Category</em> (transaction count), and <em>Average Daily Expense</em>.</li>
+                </ul>
+                <div class="shots-grid shots-1">
+                    <figure class="shot-card tall">
+                        <img src="screenshots/IMG_20261201_111259.jpg" alt="Detailed period report with donut chart and top statistics" loading="lazy">
+                        <figcaption>Full period report view (tap the image to zoom in).</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- 10. Settings Page -->
+            <section id="en-step-10" class="section">
+                <div class="step-header">
+                    <span class="step-num">10</span>
+                    <h2>Settings Page</h2>
+                </div>
+                <p>Open the <strong>Settings</strong> tab in the bottom menu to personalize KoshtMate:</p>
+                <ul class="step-list">
+                    <li><strong>App Language:</strong> switch instantly between Ukrainian, Russian, and English without restarting.</li>
+                    <li><strong>Primary Currency:</strong> choose UAH (<code>₴</code>), USD (<code>$</code>), or EUR (<code>€</code>).</li>
+                    <li><strong>Appearance Theme:</strong> pick <em>Light</em>, <em>Dark</em>, or <em>System</em> mode.</li>
+                    <li><strong>Security — Biometric Lock:</strong> protect app access using Face ID, Touch ID, fingerprint, or your device PIN.</li>
+                    <li><strong>Notifications — Evening Reminder:</strong> local 21:00 reminder that only triggers if you haven't logged any transactions that day.</li>
+                    <li><strong>Info:</strong> view app version details (<em>About</em>) and review the <em>Privacy Policy</em> along with your acceptance timestamp.</li>
+                </ul>
+                <div class="shots-grid shots-1">
+                    <figure class="shot-card">
+                        <img src="screenshots/Screenshot_2026-12-01-11-07-46-437_ua.andrii.koshtmate.jpg" alt="KoshtMate settings page" loading="lazy">
+                        <figcaption>Language, currency, theme, biometric security, evening reminders, and app info.</figcaption>
+                    </figure>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>© 2026 Andrii Hrankin — KoshtMate</span>
+            <div class="footer-links">
+                <a href="index.html" data-nav="index.html" data-i18n-uk="Головна" data-i18n-en="Home">Головна</a>
+                <a href="usermanual.html" data-nav="usermanual.html" data-i18n-uk="Інструкція" data-i18n-en="User Manual">Інструкція</a>
+                <a href="support.html" data-nav="support.html" data-i18n-uk="Підтримка" data-i18n-en="Support">Підтримка</a>
+                <a href="privacy.html" data-nav="privacy.html" data-i18n-uk="Політика конфіденційності" data-i18n-en="Privacy Policy">Політика конфіденційності</a>
+                <a href="mailto:KoshtMate@gmail.com">KoshtMate@gmail.com</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Fullscreen Lightbox for Screenshots -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close">×</button>
+        <div class="lightbox-inner">
+            <img id="lightbox-img" src="" alt="">
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            document.documentElement.classList.add("js-enabled");
+
+            var sections = {
+                uk: document.getElementById("lang-uk"),
+                en: document.getElementById("lang-en")
+            };
+            var buttons = {
+                uk: document.getElementById("btn-uk"),
+                en: document.getElementById("btn-en")
+            };
+
+            function setLanguage(lang) {
+                if (lang !== "uk" && lang !== "en") lang = "uk";
+
+                Object.keys(sections).forEach(function (key) {
+                    var isActive = key === lang;
+                    sections[key].classList.toggle("active", isActive);
+                    buttons[key].classList.toggle("active", isActive);
+                    buttons[key].setAttribute("aria-pressed", isActive ? "true" : "false");
+                });
+
+                document.querySelectorAll("[data-i18n-uk]").forEach(function (el) {
+                    el.textContent = lang === "en"
+                        ? el.getAttribute("data-i18n-en")
+                        : el.getAttribute("data-i18n-uk");
+                });
+
+                document.querySelectorAll("[data-nav]").forEach(function (link) {
+                    var raw = link.getAttribute("data-nav");
+                    var parts = raw.split("#");
+                    var url = parts[0] + "?lang=" + lang + (parts[1] ? "#" + parts[1] : "");
+                    link.setAttribute("href", url);
+                });
+
+                document.documentElement.lang = lang;
+                document.title = lang === "en"
+                    ? "KoshtMate — User Manual"
+                    : "KoshtMate — Інструкція користувача";
+            }
+
+            buttons.uk.addEventListener("click", function () { setLanguage("uk"); });
+            buttons.en.addEventListener("click", function () { setLanguage("en"); });
+
+            // Lightbox logic
+            var lightbox = document.getElementById("lightbox");
+            var lbImg = document.getElementById("lightbox-img");
+            var lbCaption = document.getElementById("lightbox-caption");
+            var lbClose = document.getElementById("lightbox-close");
+
+            function closeLightbox() {
+                lightbox.classList.remove("open");
+                lbImg.src = "";
+            }
+
+            document.querySelectorAll(".shot-card img").forEach(function (img) {
+                img.addEventListener("click", function () {
+                    var fig = img.closest("figure");
+                    var cap = fig ? fig.querySelector("figcaption") : null;
+                    lbImg.src = img.src;
+                    lbImg.alt = img.alt;
+                    lbCaption.textContent = cap ? cap.textContent : img.alt;
+                    lightbox.classList.add("open");
+                });
+            });
+
+            lightbox.addEventListener("click", closeLightbox);
+            lbClose.addEventListener("click", function (e) {
+                e.stopPropagation();
+                closeLightbox();
+            });
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && lightbox.classList.contains("open")) {
+                    closeLightbox();
+                }
+            });
+
+            var params = new URLSearchParams(window.location.search);
+            var urlLang = (params.get("lang") || "").toLowerCase();
+            if (urlLang === "en" || urlLang === "uk") {
+                setLanguage(urlLang);
+            } else {
+                var browserLang = (navigator.language || "uk").toLowerCase();
+                setLanguage(browserLang.startsWith("uk") || browserLang.startsWith("ru") ? "uk" : "en");
+            }
+        })();
+    </script>
+</body>
+</html>
